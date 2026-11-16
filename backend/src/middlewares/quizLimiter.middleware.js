@@ -1,14 +1,14 @@
-import { rateLimit } from "express-rate-limit";
+import { rateLimit } from 'express-rate-limit';
 
 export const quizGenerationLimiter = rateLimit({
-  windowMs: 60 * 1000,
+	windowMs: 60 * 1000,
 
-  limit: 2,
+	limit: 2,
 
-  standardHeaders: true,
-  legacyHeaders: false,
+	standardHeaders: true,
+	legacyHeaders: false,
 
-  message: {
-    message: "Too many quiz generation requests. Please try again later.",
-  },
+	message: {
+		message: 'Too many quiz generation requests. Please try again later.',
+	},
 });

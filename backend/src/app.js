@@ -1,30 +1,32 @@
-import express from "express";
-import cors from "cors";
-import cookieParser from "cookie-parser";
-import authRoutes from './routes/auth.routes.js'
-import userRoutes from './routes/user.routes.js'
-import quizzesRoutes from './routes/quiz.routes.js'
-import attemptRoutes from './routes/attempt.routes.js'
-import dashboardRoutes from './routes/dashboard.routes.js'
+import express from 'express';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import authRoutes from './routes/auth.routes.js';
+import userRoutes from './routes/user.routes.js';
+import quizzesRoutes from './routes/quiz.routes.js';
+import attemptRoutes from './routes/attempt.routes.js';
+import dashboardRoutes from './routes/dashboard.routes.js';
 
 const app = express();
 
 // app.use(cors());
 app.use(
-  cors({
-    origin: process.env.FRONTEND_BASE_URL,
-    credentials: true
-  })
+	cors({
+		origin: process.env.FRONTEND_BASE_URL,
+		credentials: true,
+	}),
 );
 
+//middleWare
 app.use(express.json());
 app.use(cookieParser());
 
-app.get("/", (req, res) => {
-  res.json({
-    success: true,
-    message: "Quiz Maker API is running",
-  });
+//health Check router
+app.get('/', (req, res) => {
+	res.json({
+		success: true,
+		message: 'Quiz Maker API is running',
+	});
 });
 
 // auth

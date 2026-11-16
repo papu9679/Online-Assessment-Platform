@@ -1,11 +1,16 @@
 import express from 'express';
 import { verifyToken } from '../middlewares/verify.middleware.js';
 
-import { getAttempt, createAttempt, updateAnswers, submitQuiz } from '../controllers/attempt.controller.js';
+import {
+	getAttempt,
+	createAttempt,
+	updateAnswers,
+	submitQuiz,
+} from '../controllers/attempt.controller.js';
 
 // api/quizzes/:quizId/attempt
 const router = express.Router({
-    mergeParams : true
+	mergeParams: true,
 });
 
 router.use(verifyToken);

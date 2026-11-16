@@ -1,9 +1,13 @@
-import express from "express";
+import express from 'express';
 
-import { verifyToken } from "../middlewares/verify.middleware.js";
+import { verifyToken } from '../middlewares/verify.middleware.js';
 
-import { getOverview, getAnalytics, getAdminOverview } from "../controllers/dashboard.controller.js";
-import { requireRole } from "../middlewares/role.middleware.js";
+import {
+	getOverview,
+	getAnalytics,
+	getAdminOverview,
+} from '../controllers/dashboard.controller.js';
+import { requireRole } from '../middlewares/role.middleware.js';
 
 // api/dashboard
 const router = express.Router();
@@ -12,11 +16,11 @@ const router = express.Router();
 router.use(verifyToken);
 
 // GET /api/dashboard/overview
-router.get("/overview", getOverview);
+router.get('/overview', getOverview);
 
 // GET /api/dashboard/analytics
-router.get("/analytics", getAnalytics);
+router.get('/analytics', getAnalytics);
 
-router.get("/admin-overview", requireRole("ADMIN"), getAdminOverview);
+router.get('/admin-overview', requireRole('ADMIN'), getAdminOverview);
 
 export default router;

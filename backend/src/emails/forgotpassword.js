@@ -1,6 +1,5 @@
-
 const forgotPasswordEmail = (resetUrl) => {
-  return `
+	return `
     <!DOCTYPE html>
     <html>
       <head>
