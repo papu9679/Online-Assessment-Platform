@@ -1,10 +1,10 @@
 import generateQuizWithGemini from './gemini/quiz.gemini.service.js';
-// import generateQuizWithOpenAI from "./openAI/quiz.openai.service.js";
+import generateQuizWithOpenAI from "./openAI/quiz.openAI.service.js";
 // import generateQuizWithGroq from "./groq/quiz.groq.service.js";
 
 const quizServices = [
 	generateQuizWithGemini,
-	// generateQuizWithOpenAI,
+	generateQuizWithOpenAI,
 	// generateQuizWithGroq,
 ];
 
