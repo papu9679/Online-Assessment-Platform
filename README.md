@@ -26,7 +26,7 @@ Attempts expire 24 hours after starting. Opening the email link alone does not s
 
 ## Run locally
 
-Use Node.js 22.13+ or a newer supported LTS release, npm, MongoDB, a Gmail account configured for app passwords, and credentials for the AI providers. The provider clients initialize when the backend starts.
+Use Node.js 22.13+ or a newer supported LTS release, npm, MongoDB, a Brevo account, and credentials for the AI providers. The provider clients initialize when the backend starts.
 
 From the repository root, install both sets of dependencies and copy the example configuration on a fresh checkout.
 
@@ -48,10 +48,19 @@ Fill in `backend/.env`. Keep secrets on the server and out of Git.
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017/assessly` or your MongoDB connection string |
 | `JWT_SECRET_KEY` | A long, randomly generated signing secret |
 | `FRONTEND_BASE_URL` | `http://localhost:5173` for CORS and email links |
-| `EMAIL_USER`, `EMAIL_PASS` | Gmail sender address and app password |
+| `BREVO_API_KEY` | Backend-only Brevo API key |
+| `EMAIL_FROM` | Verified sender address only |
+| `EMAIL_FROM_NAME` | Display name, defaults to `Assessly` |
 | `GEMINI_API_KEY` | Google Gemini |
 | `OMNIX_API_KEY` | Omnix agent |
 | `FREEMODEL_API_KEY` | FreeModel via the OpenAI-compatible client |
+
+### Email on Render
+
+1. In Brevo, verify a sender under **Settings → Senders, Domains, IPs → Senders**. Use its plain email address for `EMAIL_FROM` and display name for `EMAIL_FROM_NAME`.
+2. Create a Brevo API key and set `BREVO_API_KEY`, `EMAIL_FROM` and `EMAIL_FROM_NAME` in the Render backend environment. For local development use backend/.env. Never expose the API key in frontend code.
+3. Set `FRONTEND_BASE_URL` to the frontend origin without a trailing slash. Deploy the updated backend. Remove obsolete Brevo and SMTP credentials after switching.
+4. Check the Brevo transactional logs for delivery status. An accepted request does not guarantee inbox delivery. Welcome and quiz messages are best effort. Password reset returns HTTP 503 if the send request fails.
 
 ### Frontend configuration
 
@@ -86,7 +95,7 @@ For deployment, use HTTPS and set the frontend origin and API URL to their publi
 | `frontend/src/context/`, `frontend/src/styles/` | Session state and theme colors |
 | `backend/src/routes/`, `controllers/`, `middlewares/` | Express routes, request handling, validation and access checks |
 | `backend/src/models/` | MongoDB schemas for users, quizzes and attempts |
-| `backend/src/services/`, `backend/src/emails/` | AI clients, provider fallback, Nodemailer and email templates |
+| `backend/src/services/`, `backend/src/emails/` | AI clients, provider fallback, Brevo over HTTPS and email templates |
 
 The frontend uses React 19, React Router, Vite, Tailwind CSS and Recharts. The Node.js backend uses Express, Mongoose, bcrypt and JWTs in HTTP-only cookies.
 
@@ -110,6 +119,6 @@ All paths below use the `/api` prefix. Include cookies on authenticated requests
 
 ## Development checks
 
-Run `npm run lint --prefix frontend` and `npm run build --prefix frontend`. Use `npm run preview --prefix frontend` to inspect the production build. The backend has no automated test suite wired to `npm test` yet.
+Run `npm run lint --prefix frontend` and `npm run build --prefix frontend`. Use `npm run preview --prefix frontend` to inspect the production build. Run `npm test --prefix backend` for offline email tests with mocked HTTP and database calls.
 
 For an end-to-end check, generate a quiz with a test account, open its email link while signed out, sign in, and verify that the timer waits for **Continue**. Reopen the link during the attempt and after submission to check both destinations.

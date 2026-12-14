@@ -8,5 +8,5 @@ export async function notifyQuizReady(user, quiz, modelName) {
 	if (!['https:', 'http:'].includes(link.protocol)) throw new Error('Invalid frontend URL');
 
 	const html = quizReadyEmail(user.name, quiz, modelName, link.href);
-	return sendEmail({ address: user.email }, 'Your Assessly quiz is ready!', html);
+	return sendEmail(user.email, 'Your Assessly quiz is ready!', html);
 }

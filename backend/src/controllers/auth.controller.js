@@ -25,22 +25,17 @@ const signup = async (req, res) => {
 		const newUser = { name, email, password: hashedPwd };
 
 		// store it in db
-		const db_res = await User.create(newUser);
-		// console.log(db_res);
+		const account = await User.create(newUser);
 
-		const to = email;
-		const subject = 'Welcome to Assessly!';
+		// Welcome mail is optional once the account exists.
 		const loginLink = `${process.env.FRONTEND_BASE_URL}/login`;
-		const html = welcomeEmail(name, loginLink);
+		const html = welcomeEmail(account.name, loginLink);
+		void sendEmail(account.email, 'Welcome to Assessly!', html).catch(error => {
+			console.error('Welcome email failed', { code: error.code, status: error.responseCode });
+		});
 
-		const mail = await sendEmail(to, subject, html);
-
-		// console.log(mail);
-
-		// send the response
 		res.status(201).json({
 			message: 'Account Created, Please log in!',
-			// user : db_res
 		});
 	} catch (err) {
 		return res.status(500).json({
@@ -155,7 +150,12 @@ const forgotPassword = async (req, res) => {
 
 		// 6. Send the email
 		const subject = 'Reset Your Password';
-		const respose = await sendEmail(email, subject, html);
+		try {
+			await sendEmail(user.email, subject, html);
+		} catch (error) {
+			console.error('Password reset email failed', { code: error.code, status: error.responseCode });
+			return res.status(503).json({ message: 'Unable to send the reset email. Please try again later.' });
+		}
 
 		// 7. res => success
 		return res.status(200).json({
