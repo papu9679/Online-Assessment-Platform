@@ -62,7 +62,10 @@ export const generateQuiz = async (req, res) => {
 			quiz: withoutAnswers(quiz),
 		});
 	} catch (err) {
-		console.log(err);
+		if (err.cause === 'PROVIDERS_UNAVAILABLE') {
+			return res.status(503).json({ message: 'Quiz generation is temporarily unavailable. Please try again in a few minutes.' });
+		}
+		console.error('Quiz creation failed', err.name);
 
 		return res.status(500).json({
 			message: 'Failed to generate quiz',

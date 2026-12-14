@@ -10,16 +10,27 @@ const quizServices = [
 	// generateQuizWithGroq,
 ];
 
-export const generateQuizFromAI = async (quizConfig) => {
-	for (const service of quizServices) {
+export async function generateQuizFromAI(quizConfig, providers = quizServices, timeoutMs = 40000) {
+	for (const provider of providers) {
+		const controller = new AbortController();
+		let timer;
 		try {
-			console.log(`Trying ${service.name}...`);
-
-			return await service(quizConfig);
+			const deadline = new Promise((_, reject) => {
+				timer = setTimeout(() => {
+					controller.abort();
+					reject(new Error('Provider timed out'));
+				}, timeoutMs);
+			});
+			const result = await Promise.race([provider(quizConfig, controller.signal), deadline]);
+			if (result?.quiz?.questions?.length !== quizConfig.numberOfQuestions) {
+				throw new Error('Incomplete quiz');
+			}
+			return result;
 		} catch (error) {
-			console.error(`${service.name} failed:`, error.message);
+			console.error(provider.name, controller.signal.aborted ? 'timed out' : error.message);
+		} finally {
+			clearTimeout(timer);
 		}
 	}
-
-	throw new Error('Sorry, all AI services are currently unavailable.');
-};
+	throw new Error('No provider returned a complete quiz.', { cause: 'PROVIDERS_UNAVAILABLE' });
+}

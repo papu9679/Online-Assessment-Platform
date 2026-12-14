@@ -54,7 +54,7 @@ const quizSchema = {
 	required: ['title', 'tags', 'questions'],
 };
 
-const generateQuizWithGemini = async (quizConfig) => {
+const generateQuizWithGemini = async (quizConfig, signal) => {
 	const { topic, difficulty, numberOfQuestions } = quizConfig;
 	const prompt = `
                     Generate a multiple-choice quiz.
@@ -83,6 +83,7 @@ const generateQuizWithGemini = async (quizConfig) => {
 			contents: prompt,
 
 			config: {
+				abortSignal: signal,
 				responseMimeType: 'application/json',
 				responseSchema: quizSchema,
 			},

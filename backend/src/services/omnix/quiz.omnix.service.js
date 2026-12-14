@@ -46,7 +46,7 @@ const quizSchema = {
 	required: ['title', 'tags', 'questions'],
 };
 
-const generateQuizWithOmnix = async (quizConfig) => {
+const generateQuizWithOmnix = async (quizConfig, signal) => {
 	const { topic, difficulty, numberOfQuestions } = quizConfig;
 
 	const prompt = `
@@ -91,7 +91,7 @@ const generateQuizWithOmnix = async (quizConfig) => {
 			response_format: {
 				type: 'json_object',
 			},
-		});
+		}, { signal, maxRetries: 0 });
 
 		const content = response.choices[0]?.message?.content;
 

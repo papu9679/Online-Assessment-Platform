@@ -48,7 +48,7 @@ const quizSchema = {
 	required: ['title', 'tags', 'questions'],
 };
 
-const generateQuizWithOpenAI = async (quizConfig) => {
+const generateQuizWithOpenAI = async (quizConfig, signal) => {
 	const { topic, difficulty, numberOfQuestions } = quizConfig;
 
 	const prompt = `
@@ -93,7 +93,7 @@ const generateQuizWithOpenAI = async (quizConfig) => {
 			response_format: {
 				type: 'json_object',
 			},
-		});
+		}, { signal, maxRetries: 0 });
 
 		const content = response.choices[0]?.message?.content;
 
