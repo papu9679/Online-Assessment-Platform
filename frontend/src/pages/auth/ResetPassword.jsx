@@ -20,10 +20,10 @@ function ResetPassword() {
 			return;
 		}
 
-		console.log({
-			newPassword,
-			confirmPassword,
-		});
+		if (newPassword.length < 6) {
+			setError('Use at least 6 characters.');
+			return;
+		}
 
 		// Reset password API call here
 		try {
@@ -54,6 +54,8 @@ function ResetPassword() {
 			}
 
 			if (data) {
+				setNewPassword('');
+				setConfirmPassword('');
 				setSuccess(data.message);
 			}
 		} catch (err) {
@@ -159,7 +161,7 @@ function ResetPassword() {
 
 								<input
 									id="newPassword"
-									type="password"
+									type="password" minLength={6} autoComplete="new-password"
 									placeholder="Enter new password"
 									value={newPassword}
 									onChange={(e) => setNewPassword(e.target.value)}
@@ -198,7 +200,7 @@ function ResetPassword() {
 
 								<input
 									id="confirmPassword"
-									type="password"
+									type="password" minLength={6} autoComplete="new-password"
 									placeholder="Confirm new password"
 									value={confirmPassword}
 									onChange={(e) => setConfirmPassword(e.target.value)}

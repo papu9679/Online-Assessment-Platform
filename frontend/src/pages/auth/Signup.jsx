@@ -30,7 +30,6 @@ function Signup() {
 			if (!response.ok) {
 				throw new Error(data.message || 'Unable to create account');
 			}
-            console.log(data);
             
 			setSuccess(data.message || 'Account created. You can sign in now.');
 			setName('');

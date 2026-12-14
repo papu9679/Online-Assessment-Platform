@@ -3,6 +3,7 @@
 import User from '../models/user.model.js';
 import { hash, compare } from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import { createHmac } from 'node:crypto';
 import forgotPasswordEmail from '../emails/forgotpassword.js';
 import { sendEmail } from '../services/email.service.js';
 import welcomeEmail from '../emails/welcome.js';
@@ -75,7 +76,7 @@ const login = async (req, res) => {
 			// email, pwd, other data
 		};
 
-		const token = jwt.sign(payload, process.env.JWT_SECRET_KEY);
+		const token = jwt.sign(payload, process.env.JWT_SECRET_KEY, { expiresIn: '7d' });
 		// console.log("token", token);
 
 		// 1. in cookies
@@ -121,6 +122,12 @@ const logout = (req, res) => {
 	}
 };
 
+// Changing the password invalidates all outstanding recovery links.
+function resetKey(user) {
+	return createHmac('sha256', process.env.JWT_SECRET_KEY)
+		.update('reset-password:' + user.password).digest();
+}
+
 const forgotPassword = async (req, res) => {
 	try {
 		// 1. Expecting => email
@@ -135,10 +142,8 @@ const forgotPassword = async (req, res) => {
 			});
 		}
 
-		// 3. Create a token
-		const id = user._id;
-		const payload = { id };
-		const token = jwt.sign(payload, process.env.JWT_SECRET_KEY, {
+		const token = jwt.sign({ id: user._id }, resetKey(user), {
+			audience: 'password-reset',
 			expiresIn: '1d',
 		});
 
@@ -169,46 +174,32 @@ const forgotPassword = async (req, res) => {
 };
 
 const resetPassword = async (req, res) => {
+	const invalid = () => res.status(400).json({
+		message: 'This reset link is invalid or expired. Request a new link.',
+	});
 	try {
-		// 1. token => params
 		const { token } = req.params;
-		if (!token) {
-			return res.status(401).json({
-				message: 'Unauthorized. Token not found',
-			});
-		}
-
-		// 2. password for update
 		const { password } = req.body;
-
-		// 3. verify token
-		const payload = jwt.verify(token, process.env.JWT_SECRET_KEY);
-
-		// 4. id from token
-		const id = payload.id;
-
-		// 5. search in DB
-		const user = await User.findById(id);
-		if (!user) {
-			return res.status(404).json({
-				message: 'User Not Found',
-			});
+		if (typeof password !== 'string' || password.length < 6) {
+			return res.status(400).json({ message: 'Use at least 6 characters.' });
 		}
 
-		// 6. Hash the new pwd
-		const hashedPwd = await hash(password, 10);
+		// The decoded ID only selects the verification key. Verify before writing.
+		const id = jwt.decode(token)?.id;
+		if (typeof id !== 'string' || !/^[a-f0-9]{24}$/i.test(id)) return invalid();
+		const user = await User.findById(id);
+		if (!user) return invalid();
+		jwt.verify(token, resetKey(user), { audience: 'password-reset', algorithms: ['HS256'] });
 
-		// 7. Update in DB
-		const resposne = await User.findByIdAndUpdate(id, { password: hashedPwd });
-
-		// 8. res => success
-		return res.status(200).json({
-			message: 'Password Updated, Please Login again',
-		});
+		const update = await User.updateOne(
+			{ _id: id, password: user.password },
+			{ $set: { password: await hash(password, 10) } },
+		);
+		if (!update.modifiedCount) return invalid();
+		return res.status(200).json({ message: 'Password updated successfully.' });
 	} catch (err) {
-		return res.status(500).json({
-			message: 'Server Error',
-		});
+		if (err instanceof jwt.JsonWebTokenError) return invalid();
+		return res.status(500).json({ message: 'Unable to update your password.' });
 	}
 };
 

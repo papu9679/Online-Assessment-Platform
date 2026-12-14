@@ -2,10 +2,10 @@ import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { sendEmail } from '../src/services/email.service.js';
 import { notifyQuizReady } from '../src/services/quiz-ready.service.js';
-import { signup, forgotPassword } from '../src/controllers/auth.controller.js';
+import { signup, forgotPassword, resetPassword } from '../src/controllers/auth.controller.js';
 import User from '../src/models/user.model.js';
 
-const user = { _id: '123', name: 'Test', email: 'owner@example.test' };
+const user = { _id: '0123456789abcdef01234567', password: 'dummy-hash', name: 'Test', email: 'owner@example.test' };
 const calls = [];
 beforeEach(t => {
 	calls.length = 0;
@@ -88,4 +88,22 @@ test('timeouts and missing message IDs fail explicitly', async () => {
 	await assert.rejects(sendEmail(user.email), { code: 'BREVO_TIMEOUT' });
 	fetch.mock.mockImplementation(async () => Response.json({}));
 	await assert.rejects(sendEmail(user.email), { code: 'BREVO_ERROR' });
+});
+
+test('emailed recovery link works once and cannot be reused', async t => {
+	let password = user.password;
+	t.mock.method(User, 'findById', async () => ({ ...user, password }));
+	t.mock.method(User, 'updateOne', async (filter, change) => {
+		assert.equal(filter.password, password);
+		password = change.$set.password;
+		return { modifiedCount: 1 };
+	});
+	await forgotPassword({ body: { email: user.email } }, response());
+	const token = calls[0].htmlContent.match(/reset-password\/([\w.-]+)/)[1];
+	for (const expected of [200, 400]) {
+		const res = response();
+		await resetPassword({ params: { token }, body: { password: 'new-test-value' } }, res);
+		assert.equal(res.code, expected);
+	}
+	assert.equal(User.updateOne.mock.callCount(), 1);
 });

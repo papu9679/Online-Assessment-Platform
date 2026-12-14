@@ -10,8 +10,6 @@ function ForgotPassword() {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-
-		console.log({ email });
 		setError('');
 		setSuccess('');
 

@@ -5,6 +5,12 @@ import Attempt from '../models/attempt.model.js';
 
 import { generateQuizFromAI } from '../services/quiz.service.js';
 
+function withoutAnswers(quiz) {
+	const data = quiz.toObject();
+	data.questions = data.questions.map(({ question, options }) => ({ question, options }));
+	return data;
+}
+
 export const generateQuiz = async (req, res) => {
 	try {
 		// 1
@@ -53,14 +59,13 @@ export const generateQuiz = async (req, res) => {
 
 		return res.status(200).json({
 			message: 'Quiz generated successfully',
-			quiz,
+			quiz: withoutAnswers(quiz),
 		});
 	} catch (err) {
 		console.log(err);
 
 		return res.status(500).json({
 			message: 'Failed to generate quiz',
-			err,
 		});
 	}
 };
@@ -183,9 +188,17 @@ export const getQuiz = async (req, res) => {
 			});
 		}
 
+		const finished = await Attempt.exists({
+			user: userId,
+			quiz: quizId,
+			$or: [
+				{ status: { $in: ['COMPLETED', 'EXPIRED'] } },
+				{ status: 'IN_PROGRESS', expiresAt: { $lte: new Date() } },
+			],
+		});
 		return res.status(200).json({
 			message: 'Quiz fetched successfully',
-			quiz,
+			quiz: finished ? quiz : withoutAnswers(quiz),
 		});
 	} catch (error) {
 		// console.error("Get Quiz Error:", error);

@@ -40,8 +40,8 @@ function App() {
                     <Route path="/login" element={<Login></Login>}></Route>
                     <Route path="/signup" element={<Signup></Signup>}></Route>
                     <Route path="/forgot-password" element={<ForgotPassword></ForgotPassword>}></Route>
-                    <Route path="/reset-password/:token" element={<ResetPassword></ResetPassword>}></Route>
                 </Route>
+                <Route path="/reset-password/:token" element={<ResetPassword />} />
 
                 <Route element={<ProtectedRoute></ProtectedRoute>}>
                     <Route path="/profile" element={<Profile></Profile>}></Route>
