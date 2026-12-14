@@ -8,7 +8,7 @@ function LoggedInNavbar() {
     const { user, logout } = useContext(AuthContext);
 
     return (
-			<nav className="sticky top-0 z-50 h-[var(--nav-height)] border-b border-slate-200/80 bg-canvas/85 backdrop-blur-xl">
+			<nav className="sticky top-0 z-50 h-(--nav-height) border-b border-slate-200/80 bg-canvas/85 backdrop-blur-xl">
 				<div className="flex h-full items-center justify-between px-3 sm:px-5 lg:px-[6vw]">
 					<Brand />
 
