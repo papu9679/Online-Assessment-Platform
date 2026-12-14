@@ -82,7 +82,7 @@ function AdminDashboard() {
 					{cards.map(([label, value, description, color]) => (
 						<div
 							key={label}
-							className="rounded-[1.5rem] border border-slate-200 bg-panel p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10"
+							className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10"
 						>
 							<div
 								className={`inline-flex rounded-xl px-3 py-2 text-xs font-black uppercase tracking-wider ${color}`}
@@ -97,7 +97,7 @@ function AdminDashboard() {
 					))}
 				</div>
 
-				<div className="mt-8 rounded-[1.5rem] border border-slate-200 bg-slate-900 p-7 text-white shadow-xl shadow-slate-900/10">
+				<div className="mt-8 rounded-3xl border border-slate-200 bg-slate-900 p-7 text-white shadow-xl shadow-slate-900/10">
 					<p className="text-sm font-bold text-orange-300">Admin workspace</p>
 					<h2 className="mt-2 text-2xl font-black">
 						Keep the learning loop healthy.

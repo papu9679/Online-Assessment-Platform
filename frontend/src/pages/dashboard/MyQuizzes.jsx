@@ -156,7 +156,7 @@ function MyQuizzes() {
 
         </div>
       ) : (
-        <div className="rounded-[1.5rem] border border-slate-200 bg-panel p-10 text-center shadow-sm">
+        <div className="rounded-3xl border border-slate-200 bg-panel p-10 text-center shadow-sm">
 
           <p className="text-slate-400">
             No quizzes found.

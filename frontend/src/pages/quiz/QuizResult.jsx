@@ -264,15 +264,15 @@ function QuizResult() {
 
           <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-200 pt-6">
 
-            <span className="rounded-full border border-slate-200 bg-white/[0.03] px-4 py-2 text-xs text-slate-600">
+            <span className="rounded-full border border-slate-200 bg-white/3 px-4 py-2 text-xs text-slate-600">
               {quiz.difficulty}
             </span>
 
-            <span className="rounded-full border border-slate-200 bg-white/[0.03] px-4 py-2 text-xs text-slate-600">
+            <span className="rounded-full border border-slate-200 bg-white/3 px-4 py-2 text-xs text-slate-600">
               {totalQuestions} Questions
             </span>
 
-            <span className="rounded-full border border-slate-200 bg-white/[0.03] px-4 py-2 text-xs text-slate-600">
+            <span className="rounded-full border border-slate-200 bg-white/3 px-4 py-2 text-xs text-slate-600">
               {quiz.questionTimer}s / Question
             </span>
 

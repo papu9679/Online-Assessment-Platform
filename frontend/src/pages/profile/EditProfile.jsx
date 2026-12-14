@@ -147,7 +147,7 @@ function EditProfile() {
 				</div>
 
 				<div className="space-y-6">
-					<section className="rounded-[2rem] border border-slate-200/80 bg-panel/80 p-6 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-9">
+					<section className="rounded-4xl border border-slate-200/80 bg-panel/80 p-6 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-9">
 						<SectionHeading
 							eyebrow="Identity"
 							title="Profile photo"
@@ -155,7 +155,7 @@ function EditProfile() {
 						/>
 						<div className="mt-8 flex flex-col gap-7 sm:flex-row sm:items-center">
 							<div className="relative mx-auto shrink-0 sm:mx-0">
-								<div className="absolute -inset-2 rounded-full bg-gradient-to-r from-indigo-400 to-orange-300 opacity-50 blur-md" />
+								<div className="absolute -inset-2 rounded-full bg-linear-to-r from-indigo-400 to-orange-300 opacity-50 blur-md" />
 								{preview ? (
 									<img
 										src={preview}
@@ -221,7 +221,7 @@ function EditProfile() {
 						</div>
 					</section>
 
-					<section className="rounded-[2rem] border border-slate-200 bg-panel p-6 shadow-sm sm:p-9">
+					<section className="rounded-4xl border border-slate-200 bg-panel p-6 shadow-sm sm:p-9">
 						<SectionHeading
 							eyebrow="Account"
 							title="Account information"
@@ -234,7 +234,7 @@ function EditProfile() {
 						</div>
 					</section>
 
-					<section className="rounded-[2rem] border border-slate-200 bg-panel p-6 shadow-sm sm:p-9">
+					<section className="rounded-4xl border border-slate-200 bg-panel p-6 shadow-sm sm:p-9">
 						<SectionHeading
 							eyebrow="Security"
 							title="Password & security"

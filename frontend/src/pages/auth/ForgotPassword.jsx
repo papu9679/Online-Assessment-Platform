@@ -84,7 +84,7 @@ function ForgotPassword() {
 				</div>
 
 				{/* ================= CARD ================= */}
-				<div className="group relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-panel/75 p-8 shadow-2xl shadow-slate-900/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 sm:p-10">
+				<div className="group relative overflow-hidden rounded-4xl border border-slate-200/80 bg-panel/75 p-8 shadow-2xl shadow-slate-900/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 sm:p-10">
 					{/* Card Glow */}
 					<div className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-violet-500/10 blur-3xl transition-all duration-500 group-hover:bg-violet-500/20" />
 

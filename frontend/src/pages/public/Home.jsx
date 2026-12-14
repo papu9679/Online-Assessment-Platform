@@ -28,7 +28,7 @@ function Home() {
 
 	return (
 		<main className="overflow-x-clip bg-canvas text-heading">
-			<section className="relative grid min-h-[calc(100dvh_-_var(--nav-height))] items-center px-5 pt-14 pb-24 lg:px-[6vw]">
+			<section className="relative grid min-h-[calc(100dvh-var(--nav-height))] items-center px-5 pt-14 pb-24 lg:px-[6vw]">
 				<div className="pointer-events-none absolute -left-28 top-10 h-80 w-80 rounded-full bg-indigo-200/60 blur-3xl" />
 				<div className="pointer-events-none absolute right-0 top-40 h-96 w-96 rounded-full bg-orange-200/60 blur-3xl" />
 				<div className="relative mx-auto grid w-full items-center gap-24 lg:grid-cols-[1fr_.9fr] lg:gap-20">
@@ -37,7 +37,7 @@ function Home() {
 							<span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
 							Your smarter practice loop
 						</div>
-						<h1 className="mt-7 max-w-3xl text-5xl font-black leading-[.98] tracking-[-.05em] text-heading sm:text-7xl lg:text-[clamp(3.5rem,4.6vw,6rem)]">
+						<h1 className="mt-7 max-w-3xl text-5xl font-black leading-[.98] tracking-tighter text-heading sm:text-7xl lg:text-[clamp(3.5rem,4.6vw,6rem)]">
 							Learn in a way that feels{' '}
 							<span className="text-accent">made for you.</span>
 						</h1>
@@ -84,7 +84,7 @@ function Home() {
 								Build a better habit ✨
 							</p>
 						</div>
-						<div className="rounded-[2rem] border border-slate-200 bg-panel/75 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-6">
+						<div className="rounded-4xl border border-slate-200 bg-panel/75 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-6">
 							<div className="flex items-center justify-between border-b border-slate-100 pb-5">
 								<div>
 									<p className="text-xs font-bold uppercase tracking-wider text-accent">
@@ -166,7 +166,7 @@ function Home() {
 						{features.map(([icon, title, description, color], index) => (
 							<article
 								key={title}
-								className="group rounded-[1.5rem] border border-slate-200/80 bg-panel p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-slate-900/10"
+								className="group rounded-3xl border border-slate-200/80 bg-panel p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-slate-900/10"
 							>
 								<div
 									className={`flex h-12 w-12 items-center justify-center rounded-2xl text-xl font-black ${color}`}
@@ -188,7 +188,7 @@ function Home() {
 			</section>
 
 			<section className="px-5 py-20 lg:px-[6vw]">
-				<div className="mx-auto grid w-full items-center gap-10 rounded-[2rem] bg-slate-900 px-7 py-10 text-white shadow-2xl shadow-slate-900/15 sm:px-12 lg:grid-cols-[1fr_auto]">
+				<div className="mx-auto grid w-full items-center gap-10 rounded-4xl bg-slate-900 px-7 py-10 text-white shadow-2xl shadow-slate-900/15 sm:px-12 lg:grid-cols-[1fr_auto]">
 					<div>
 						<p className="text-sm font-bold text-orange-300">
 							A simple loop that works

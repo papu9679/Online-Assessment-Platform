@@ -138,7 +138,7 @@ function Overview() {
 
           </div>
         ) : (
-          <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center">
+          <div className="mt-4 rounded-2xl border border-white/10 bg-white/3 p-8 text-center">
 
             <p className="text-sm text-slate-400">
               Complete a quiz to see your performance highlights.

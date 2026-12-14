@@ -12,7 +12,7 @@ function Unauthorized() {
 					<span className="animate-bounce">🦆</span>
 					<span className="animate-bounce [animation-delay:200ms]">🐢</span>
 				</div>
-				<div className="rounded-[2rem] border border-slate-200/80 bg-panel/75 p-8 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-14">
+				<div className="rounded-4xl border border-slate-200/80 bg-panel/75 p-8 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-14">
 					<p className="text-sm font-black uppercase tracking-[0.25em] text-orange-ink">
 						Lost connection to Assessly
 					</p>
@@ -26,7 +26,7 @@ function Unauthorized() {
 						The page you are looking for wandered away. Our tiny explorers are
 						already searching for it.
 					</p>
-					<div className="mx-auto my-8 h-px max-w-xs bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
+					<div className="mx-auto my-8 h-px max-w-xs bg-linear-to-r from-transparent via-slate-200 to-transparent" />
 					<div className="flex flex-col justify-center gap-3 sm:flex-row">
 						<Link
 							to="/"
