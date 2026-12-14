@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import AuthContext from '../context/AuthContext.js';
-import FormError from '../components/FormError.jsx';
-import FormSuccess from '../components/FormSuccess.jsx';
+import AuthContext from '../../context/AuthContext.js';
+import FormError from '../../components/feedback/FormError.jsx';
+import FormSuccess from '../../components/feedback/FormSuccess.jsx';
 
 function EditProfile() {
 	const { user, getProfile } = useContext(AuthContext);
@@ -130,12 +130,12 @@ function EditProfile() {
 	};
 
 	return (
-		<main className="relative min-h-[calc(100vh-73px)] overflow-hidden bg-[#f8f7f3] px-5 py-12 text-slate-900 sm:px-8">
+		<main className="relative min-h-[calc(100vh-73px)] overflow-hidden bg-canvas px-5 py-12 text-heading sm:px-8">
 			<div className="pointer-events-none absolute -left-24 top-12 h-80 w-80 rounded-full bg-indigo-200/60 blur-3xl" />
 			<div className="pointer-events-none absolute bottom-0 right-0 h-96 w-96 rounded-full bg-orange-200/50 blur-3xl" />
 			<div className="relative mx-auto max-w-5xl">
 				<div className="mb-8">
-					<p className="text-sm font-black uppercase tracking-[0.2em] text-indigo-600">
+					<p className="text-sm font-black uppercase tracking-[0.2em] text-accent">
 						Account settings
 					</p>
 					<h1 className="mt-2 text-4xl font-black tracking-tight">
@@ -147,7 +147,7 @@ function EditProfile() {
 				</div>
 
 				<div className="space-y-6">
-					<section className="rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-9">
+					<section className="rounded-[2rem] border border-slate-200/80 bg-panel/80 p-6 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-9">
 						<SectionHeading
 							eyebrow="Identity"
 							title="Profile photo"
@@ -160,10 +160,10 @@ function EditProfile() {
 									<img
 										src={preview}
 										alt={user?.name || 'Profile'}
-										className="relative h-28 w-28 rounded-full border-4 border-white object-cover shadow-xl"
+										className="relative h-28 w-28 rounded-full border-4 border-slate-200 object-cover shadow-xl"
 									/>
 								) : (
-									<div className="relative flex h-28 w-28 items-center justify-center rounded-full border-4 border-white bg-indigo-600 text-4xl font-black text-white shadow-xl">
+									<div className="relative flex h-28 w-28 items-center justify-center rounded-full border-4 border-slate-200 bg-indigo-600 text-4xl font-black text-white shadow-xl">
 										{user?.name?.[0]?.toUpperCase() || 'U'}
 									</div>
 								)}
@@ -189,7 +189,7 @@ function EditProfile() {
 											type="button"
 											onClick={handleUploadImage}
 											disabled={photoLoading}
-											className="rounded-2xl border border-indigo-200 bg-indigo-50 px-5 py-3 text-sm font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-wait disabled:opacity-60"
+											className="rounded-2xl border border-indigo-200 bg-indigo-50 px-5 py-3 text-sm font-bold text-accent transition hover:bg-indigo-100 disabled:cursor-wait disabled:opacity-60"
 										>
 											{photoLoading ? 'Saving...' : 'Save photo'}
 										</button>
@@ -198,7 +198,7 @@ function EditProfile() {
 										<button
 											type="button"
 											onClick={handleRemoveImage}
-											className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+											className="rounded-2xl border border-slate-200 bg-panel px-5 py-3 text-sm font-bold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-ink"
 										>
 											Cancel
 										</button>
@@ -221,7 +221,7 @@ function EditProfile() {
 						</div>
 					</section>
 
-					<section className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+					<section className="rounded-[2rem] border border-slate-200 bg-panel p-6 shadow-sm sm:p-9">
 						<SectionHeading
 							eyebrow="Account"
 							title="Account information"
@@ -234,7 +234,7 @@ function EditProfile() {
 						</div>
 					</section>
 
-					<section className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+					<section className="rounded-[2rem] border border-slate-200 bg-panel p-6 shadow-sm sm:p-9">
 						<SectionHeading
 							eyebrow="Security"
 							title="Password & security"
@@ -305,10 +305,10 @@ function SectionHeading({ eyebrow, title, description, icon }) {
 				</span>
 			)}
 			<div>
-				<p className="text-xs font-black uppercase tracking-[0.18em] text-indigo-600">
+				<p className="text-xs font-black uppercase tracking-[0.18em] text-accent">
 					{eyebrow}
 				</p>
-				<h2 className="mt-1 text-xl font-black text-slate-900">{title}</h2>
+				<h2 className="mt-1 text-xl font-black text-heading">{title}</h2>
 				<p className="mt-1 text-sm text-slate-500">{description}</p>
 			</div>
 		</div>
@@ -322,7 +322,7 @@ function InfoTile({ label, value, accent = false }) {
 				{label}
 			</p>
 			<p
-				className={`mt-2 truncate text-sm font-black ${accent ? 'text-indigo-600' : 'text-slate-800'}`}
+				className={`mt-2 truncate text-sm font-black ${accent ? 'text-accent' : 'text-heading'}`}
 			>
 				{value}
 			</p>
@@ -340,7 +340,7 @@ function PasswordInput({ label, name, value, onChange, showPassword }) {
 				value={value}
 				onChange={onChange}
 				placeholder={`Enter ${label.toLowerCase()}`}
-				className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-indigo-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+				className="mt-2 w-full rounded-2xl border border-slate-200 bg-panel px-4 py-3.5 text-sm text-heading outline-none transition placeholder:text-slate-400 hover:border-indigo-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
 			/>
 		</label>
 	);

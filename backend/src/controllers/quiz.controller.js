@@ -1,3 +1,4 @@
+import { notifyQuizReady } from '../services/quiz-ready.service.js';
 import User from '../models/user.model.js';
 import Quiz from '../models/quiz.model.js';
 import Attempt from '../models/attempt.model.js';
@@ -19,7 +20,7 @@ export const generateQuiz = async (req, res) => {
 			numberOfQuestions: 10,
 		};
 
-		const generatedQuiz = await generateQuizFromAI(quizConfig);
+		const { quiz: generatedQuiz, modelName } = await generateQuizFromAI(quizConfig);
 
 		// console.log(generatedQuiz);
 
@@ -34,17 +35,21 @@ export const generateQuiz = async (req, res) => {
 			questions: generatedQuiz.questions,
 		});
 
-		// 5. Update in User
-		// const user = await User.findById(userId);
-		// user.aiQuizGeneratedCount++;
-		// user.save();
-
-		// better
+		// Update usage before notifying the quiz owner.
 		const user = await User.findByIdAndUpdate(
 			userId,
 			{ $inc: { aiQuizGeneratedCount: 1 } },
-			{ new: true },
+			{ returnDocument : 'after' },
 		);
+
+		// A mail outage must not turn a saved quiz into a failed request.
+		void notifyQuizReady(user, quiz, modelName).catch((error) => {
+			console.error('Quiz notification failed', {
+				quizId: quiz._id,
+				code: error.code || 'MAIL_ERROR',
+				status: error.responseCode,
+			});
+		});
 
 		return res.status(200).json({
 			message: 'Quiz generated successfully',

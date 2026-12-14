@@ -70,8 +70,9 @@ const generateQuizWithOmnix = async (quizConfig) => {
     `;
 
 	try {
+		const model = 'agent_fcy1ETtw1h6tr1fqTdtrr';
 		const response = await client.chat.completions.create({
-			model: 'agent_fcy1ETtw1h6tr1fqTdtrr', // GPT-6 Luna
+			model, // GPT-6 Luna
 
 			messages: [
 				{
@@ -100,7 +101,7 @@ const generateQuizWithOmnix = async (quizConfig) => {
 
 		const quiz = JSON.parse(content);
 
-		return quiz;
+		return { quiz, modelName: response.model && !response.model.startsWith('agent_') ? response.model : 'GPT-6 Luna (Omnix)' };
 	} catch (error) {
 		console.error('Omnix Quiz Generation Error:', error.message);
 

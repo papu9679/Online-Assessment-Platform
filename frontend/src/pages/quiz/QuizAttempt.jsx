@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 
-import QuizHeader from "../components/quiz/QuizHeader.jsx";
-import QuizProgress from "../components/quiz/QuizProgress.jsx";
-import QuizTimer from "../components/quiz/QuizTimer.jsx";
-import QuestionCard from "../components/quiz/QuestionCard.jsx";
-import QuizNavigation from "../components/quiz/QuizNavigation.jsx";
+import QuizHeader from "../../components/quiz/QuizHeader.jsx";
+import QuizProgress from "../../components/quiz/QuizProgress.jsx";
+import QuizTimer from "../../components/quiz/QuizTimer.jsx";
+import QuestionCard from "../../components/quiz/QuestionCard.jsx";
+import QuizNavigation from "../../components/quiz/QuizNavigation.jsx";
 
 function QuizAttempt() {
     const { quizId } = useParams();
@@ -94,8 +94,10 @@ function QuizAttempt() {
 
         const data = await response.json();
 
-        if (!response.ok) {
-            // throw new Error(data.message || "Failed to fetch attempt");
+        if (!response.ok && response.status !== 404) {
+            throw new Error(data.message || "Failed to fetch attempt");
+        }
+        if (response.status === 404) {
             // create attempt and make post request
             const createApi = `${import.meta.env.VITE_BACKEND_BASE_URL}/quizzes/${quizId}/attempt`;
             const createOptions = {
@@ -462,7 +464,7 @@ function QuizAttempt() {
 
     if (loading) {
         return (
-            <div className="flex min-h-screen items-center justify-center bg-[#f8f7f3]">
+            <div className="flex min-h-screen items-center justify-center bg-canvas">
                 <p className="text-slate-400">Loading quiz...</p>
             </div>
         );
@@ -474,7 +476,7 @@ function QuizAttempt() {
 
     if (error && (!quiz || !attempt)) {
         return (
-            <div className="flex min-h-screen items-center justify-center bg-[#f8f7f3]">
+            <div className="flex min-h-screen items-center justify-center bg-canvas">
                 <p className="text-red-400">{error}</p>
             </div>
         );
@@ -505,7 +507,7 @@ function QuizAttempt() {
     // =====================================================
 
     return (
-        <main className="min-h-screen bg-[#f8f7f3] px-5 py-10 text-slate-900">
+        <main className="min-h-screen bg-canvas px-5 py-10 text-heading">
             <div className="mx-auto max-w-3xl">
                 {/* ============================================= */}
                 {/* HEADER + TIMER */}
@@ -566,3 +568,4 @@ function QuizAttempt() {
 }
 
 export default QuizAttempt;
+

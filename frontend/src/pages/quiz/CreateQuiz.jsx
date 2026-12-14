@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
-import QuizForm from '../components/quiz/QuizForm';
-import QuizGenerating from '../components/quiz/QuizGenerating';
-import QuizReady from '../components/quiz/QuizReady';
+import QuizForm from '../../components/quiz/QuizForm.jsx';
+import QuizGenerating from '../../components/quiz/QuizGenerating.jsx';
+import QuizReady from '../../components/quiz/QuizReady.jsx';
 
 function CreateQuiz() {
 	// ================= STATES =================
@@ -75,7 +75,7 @@ function CreateQuiz() {
 	// ================= UI =================
 
 	return (
-		<main className="relative min-h-[calc(100vh-73px)] overflow-hidden bg-[#f8f7f3] px-5 py-12 text-slate-900">
+		<main className="relative min-h-[calc(100vh-73px)] overflow-hidden bg-canvas px-5 py-12 text-heading">
 			{/* ================= BACKGROUND ================= */}
 
 			<div className="pointer-events-none absolute inset-0">
@@ -83,8 +83,8 @@ function CreateQuiz() {
 					className="absolute inset-0 opacity-[0.035]"
 					style={{
 						backgroundImage: `
-              linear-gradient(to right, #cbd5e1 1px, transparent 1px),
-              linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)
+              linear-gradient(to right, var(--color-slate-200) 1px, transparent 1px),
+              linear-gradient(to bottom, var(--color-slate-200) 1px, transparent 1px)
             `,
 						backgroundSize: '70px 70px',
 					}}
@@ -114,7 +114,7 @@ function CreateQuiz() {
 						✦
 					</div>
 
-					<p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em]  text-indigo-600">
+					<p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em]  text-accent">
 						AI Quiz Generator
 					</p>
 
@@ -163,3 +163,4 @@ function CreateQuiz() {
 }
 
 export default CreateQuiz;
+

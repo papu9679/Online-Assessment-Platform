@@ -1,3 +1,4 @@
+import { quizLimitFor } from '../quizPolicy.js';
 import User from '../models/user.model.js';
 import Attempt from '../models/attempt.model.js';
 import Quiz from '../models/quiz.model.js';
@@ -76,7 +77,7 @@ export const getOverview = async (req, res) => {
 		return res.status(200).json({
 			stats: {
 				generated: user.aiQuizGeneratedCount,
-				limit: 10,
+				limit: quizLimitFor(user.role),
 				completed,
 				averageScore,
 			},

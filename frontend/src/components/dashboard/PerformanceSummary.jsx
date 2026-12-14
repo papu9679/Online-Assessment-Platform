@@ -28,7 +28,7 @@ function PerformanceSummary({ performance, user }) {
 	};
 
 	return (
-		<div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+		<div className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm">
 			<div className="flex flex-col items-center text-center">
 				{/* Profile Photo */}
 				<div className="relative">
@@ -37,23 +37,23 @@ function PerformanceSummary({ performance, user }) {
 						<img
 							src={user.profilePic}
 							alt={user?.name || 'User'}
-							className="relative h-20 w-20 rounded-full border-4 border-white object-cover shadow-lg"
+							className="relative h-20 w-20 rounded-full border-4 border-slate-200 object-cover shadow-lg"
 						/>
 					) : (
-						<div className="relative flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-indigo-600 text-2xl font-black text-white shadow-lg">
+						<div className="relative flex h-20 w-20 items-center justify-center rounded-full border-4 border-slate-200 bg-indigo-600 text-2xl font-black text-white shadow-lg">
 							{user?.name?.[0]?.toUpperCase() || 'U'}
 						</div>
 					)}
 				</div>
 
 				{/* User */}
-				<h2 className="mt-4 text-xl font-black text-slate-900">
+				<h2 className="mt-4 text-xl font-black text-heading">
 					{user?.name || 'User'}
 				</h2>
 
 				{/* Average Score */}
 				<div className="mt-4">
-					<p className="text-4xl font-black text-indigo-600">{averageScore}%</p>
+					<p className="text-4xl font-black text-accent">{averageScore}%</p>
 
 					<p className="mt-1 text-sm text-slate-500">Average Score</p>
 				</div>
@@ -66,7 +66,7 @@ function PerformanceSummary({ performance, user }) {
 				{/* Stats */}
 				<div className="mt-6 grid w-full grid-cols-2 gap-3">
 					<div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-						<p className="text-lg font-black text-slate-900">
+						<p className="text-lg font-black text-heading">
 							{completedQuizzes}
 						</p>
 
@@ -74,7 +74,7 @@ function PerformanceSummary({ performance, user }) {
 					</div>
 
 					<div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-						<p className="text-lg font-black text-slate-900">
+						<p className="text-lg font-black text-heading">
 							{generatedQuizzes}
 						</p>
 

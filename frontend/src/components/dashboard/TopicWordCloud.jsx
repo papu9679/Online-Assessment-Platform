@@ -3,8 +3,8 @@ import React from "react";
 function TopicWordCloud({ tags = [] }) {
   if (!tags.length) {
     return (
-      <div className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-black text-slate-900">
+      <div className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm">
+        <h2 className="text-lg font-black text-heading">
           Topics Explored
         </h2>
 
@@ -31,10 +31,10 @@ function TopicWordCloud({ tags = [] }) {
   };
 
   return (
-    <div className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm">
       {/* Header */}
       <div>
-        <h2 className="text-lg font-black text-slate-900">
+        <h2 className="text-lg font-black text-heading">
           Topics Explored
         </h2>
 
@@ -48,7 +48,7 @@ function TopicWordCloud({ tags = [] }) {
         className="
           mt-6
           flex
-          min-h-[280px]
+          min-h-70
           flex-wrap
           items-center
           justify-center

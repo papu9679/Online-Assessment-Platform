@@ -10,7 +10,7 @@ function QuizProgress({ currentQuestionIndex, totalQuestions }) {
           Question {currentQuestionIndex + 1} of {totalQuestions}
         </span>
 
-        <span className="font-bold text-indigo-600">
+        <span className="font-bold text-accent">
           {Math.round(progress)}%
         </span>
       </div>

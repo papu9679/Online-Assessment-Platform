@@ -1,174 +1,115 @@
-# Online Assessment Platform
+# Assessly | Online Assessment Platform
 
-An AI-powered online assessment platform for creating quizzes, practicing concepts, and tracking learning progress. The project is organized as a React frontend and an Express/MongoDB backend.
+Assessly turns a topic into a timed, 10-question practice quiz. Choose a difficulty and a time per question, then review your answers and track your scores across attempts.
 
-[Live Link](https://online-assessment-platform-nu.vercel.app/) : You can access and give the reviews
+[Demo](https://online-assessment-platform-nu.vercel.app/) · [Architecture diagram](https://gitdiagram.com/papu9679/online-assessment-platform?utm_source=readme&utm_medium=badge)
 
-## Overview
+## What you can do
 
-The platform is designed to let learners:
+- **Generate a quiz.** Pick Easy, Medium, or Hard and allow 20–60 seconds per question. The backend tries Gemini, Omnix, and then FreeModel if earlier providers fail.
+- **Start on your own schedule.** Once the quiz is saved, Assessly sends a confirmation with the quiz title, settings, AI model and a **Continue** link. A mail failure does not undo a saved quiz.
+- **Review your progress.** Find past quizzes in My Quizzes, review answers and scores, and explore score trends and topics in Analytics.
+- **Manage your account.** Sign up, sign in, update your profile, change your password or request a password reset by email. Switch between dark and light themes.
+- **Monitor usage.** The admin dashboard shows user, quiz and attempt counts. Standard users can generate up to 10 quizzes, with a generation rate limit of two requests per minute per IP. Admins are exempt from both app limits. Provider quotas still apply.
 
-- Create an account and sign in securely
-- Generate quizzes from a topic with difficulty and timing preferences
-- Complete timed assessments and save answers
-- Review scores and monitor quiz history
-- Manage their profile and password
-- Recover access through email-based password reset
+### How the email link works
 
-The frontend currently provides the public landing page and authentication flows. The backend includes the authentication and profile APIs, as well as MongoDB models for quizzes and assessment attempts that support the next stage of development.
+The link points to `/quiz/:quizId/continue`. Signed-out learners are directed to sign in first. The app checks the quiz against the signed-in account.
 
-## Tech Stack
+| Attempt state | Where the link goes |
+| --- | --- |
+| New | Quiz details. Press **Continue** in the app to start the timer. |
+| In progress | Current attempt |
+| Completed or expired | Results and answer review |
 
-### Frontend
+Attempts expire 24 hours after starting. Opening the email link alone does not start a new attempt.
 
-- React 19
-- Vite
-- React Router
-- Tailwind CSS
+## Run locally
 
-### Backend
+Use Node.js 22.13+ or a newer supported LTS release, npm, MongoDB, a Gmail account configured for app passwords, and credentials for the AI providers. The provider clients initialize when the backend starts.
 
-- Node.js with Express
-- MongoDB with Mongoose
-- JWT authentication stored in HTTP cookies
-- bcrypt password hashing
-- Nodemailer for email notifications
-- dotenv for environment configuration
+From the repository root, install both sets of dependencies and copy the example configuration on a fresh checkout.
 
-## Current Features
-
-- User registration and login
-- Cookie-based session authentication
-- Logout
-- Protected profile retrieval and profile updates
-- Password change for authenticated users
-- Forgot-password email flow
-- Password reset using a signed token
-- User roles (`USER` and `ADMIN`)
-- Quiz and attempt data models with difficulty, timers, answers, scores, and completion status
-
-## API Routes
-
-The backend runs under the `/api` prefix.
-
-| Method | Endpoint                          | Description                                 |
-| ------ | --------------------------------- | ------------------------------------------- |
-| `POST` | `/api/auth/signup`                | Create a user account                       |
-| `POST` | `/api/auth/login`                 | Authenticate a user and set the auth cookie |
-| `POST` | `/api/auth/logout`                | Clear the auth cookie                       |
-| `POST` | `/api/auth/forgot-password`       | Send a password reset email                 |
-| `POST` | `/api/auth/reset-password/:token` | Set a new password using a reset token      |
-| `GET`  | `/api/user/profile`               | Get the authenticated user's profile        |
-| `PUT`  | `/api/user/profile`               | Update basic profile information            |
-| `PUT`  | `/api/user/change-password`       | Change the authenticated user's password    |
-
-## Project Structure
-
-```text
-.
-├── backend/
-│   ├── server.js
-│   └── src/
-│       ├── config/          # Database configuration
-│       ├── controllers/    # Request handlers
-│       ├── emails/         # Email templates
-│       ├── middlewares/    # Authentication middleware
-│       ├── models/         # Mongoose schemas
-│       ├── routes/         # API route definitions
-│       └── services/       # Shared backend services
-└── frontend/
-	├── App.jsx
-	├── Index.css
-	├── main.jsx
-	└── src/
-		├── components/     # Shared UI components
-		├── context/        # Authentication state
-		├── layouts/		# Dashboard layout
-		├── pages/          # Application pages
-		└── services/		# Auth functions
+```sh
+npm ci --prefix backend
+npm ci --prefix frontend
+cp backend/.env.example backend/.env
 ```
 
-## Getting Started
+On Windows PowerShell, the copy command is `Copy-Item backend/.env.example backend/.env`. Keep existing local environment files if you already have them.
 
-### Prerequisites
+### Backend configuration
 
-- Node.js 18 or newer
-- MongoDB running locally or a MongoDB connection string
-- An SMTP account for password-reset and welcome emails
+Fill in `backend/.env`. Keep secrets on the server and out of Git.
 
-### 1. Clone and install dependencies
+| Variable | Local value or purpose |
+| --- | --- |
+| `PORT` | `3000` |
+| `MONGODB_URI` | `mongodb://127.0.0.1:27017/assessly` or your MongoDB connection string |
+| `JWT_SECRET_KEY` | A long, randomly generated signing secret |
+| `FRONTEND_BASE_URL` | `http://localhost:5173` for CORS and email links |
+| `EMAIL_USER`, `EMAIL_PASS` | Gmail sender address and app password |
+| `GEMINI_API_KEY` | Google Gemini |
+| `OMNIX_API_KEY` | Omnix agent |
+| `FREEMODEL_API_KEY` | FreeModel via the OpenAI-compatible client |
 
-```bash
-git clone "https://github.com/papu9679/Online-Assessment-Platform.git"
-cd "Online Assessment Platform"
+### Frontend configuration
 
-cd backend
-npm install
+Create `frontend/.env` with the API base URL, including the `/api` suffix.
 
-cd ../frontend
-npm install
+```dotenv
+VITE_BACKEND_BASE_URL=http://localhost:3000/api
 ```
 
-### 2. Configure the backend
+### Start the app
 
-Create `backend/.env`:
+Run these commands in separate terminals from the repository root.
 
-```env
-PORT=5000
-MONGODB_LOCAL_URL=mongodb://127.0.0.1:27017/online-assessment-platform
-JWT_SECRET_KEY=replace-with-a-long-random-secret
-FRONTEND_BASE_URL=http://localhost:5173
-
-EMAIL_USER=your-email@example.com
-EMAIL_PASS=your-email-password
+```sh
+npm run dev --prefix backend
 ```
 
-The current email service is configured for Gmail through Nodemailer and uses the `EMAIL_USER` and `EMAIL_PASS` values.
-
-Create `frontend/.env`:
-
-```env
-VITE_BACKEND_BASE_URL=http://localhost:5000/api
+```sh
+npm run dev --prefix frontend
 ```
 
-### 3. Start the application
+Open [Assessly](http://localhost:5173) and check [API health](http://localhost:3000/). The API starts after MongoDB connects.
 
-Start the backend in one terminal:
+For deployment, use HTTPS and set the frontend origin and API URL to their public addresses. The frontend host must serve `index.html` for direct links such as `/quiz/:quizId/continue`. A localhost link only works on a device running the app.
 
-```bash
-cd backend
-node server.js
-```
+## Code map
 
-Start the frontend in another terminal:
+| Directory | Responsibility |
+| --- | --- |
+| `frontend/src/pages/` | Public, account, dashboard, admin and quiz screens |
+| `frontend/src/components/` | Navigation, route guards, dashboard charts and quiz controls |
+| `frontend/src/context/`, `frontend/src/styles/` | Session state and theme colors |
+| `backend/src/routes/`, `controllers/`, `middlewares/` | Express routes, request handling, validation and access checks |
+| `backend/src/models/` | MongoDB schemas for users, quizzes and attempts |
+| `backend/src/services/`, `backend/src/emails/` | AI clients, provider fallback, Nodemailer and email templates |
 
-```bash
-cd frontend
-npm run dev
-```
+The frontend uses React 19, React Router, Vite, Tailwind CSS and Recharts. The Node.js backend uses Express, Mongoose, bcrypt and JWTs in HTTP-only cookies.
 
-Open `http://localhost:5173` in a browser.
+## API reference
 
-## Development Notes
+All paths below use the `/api` prefix. Include cookies on authenticated requests.
 
-- The backend allows credentialed requests from `http://localhost:5173`.
-- Authentication requests must include credentials so the browser sends the HTTP-only cookie.
-- Quiz and attempt schemas are present in the backend, but quiz-management and quiz-taking routes still need to be added before those workflows are fully operational.
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/auth/signup`, `/auth/login`, `/auth/logout` | Account and session management |
+| POST | `/auth/forgot-password`, `/auth/reset-password/:token` | Password recovery |
+| GET, PUT | `/user/profile` | Read or edit profile |
+| PUT | `/user/change-password` | Change password |
+| POST | `/user/profile-picture` | Upload a profile image |
+| POST | `/quizzes/generate` | Generate and save a quiz |
+| GET | `/quizzes`, `/quizzes/:quizId` | List personal quizzes or fetch one |
+| GET, POST, PUT | `/quizzes/:quizId/attempt` | Read, start or update an attempt |
+| POST | `/quizzes/:quizId/attempt/submit` | Submit an attempt for scoring |
+| GET | `/dashboard/overview`, `/dashboard/analytics` | Personal statistics |
+| GET | `/dashboard/admin-overview` | Admin statistics |
 
-## Available Frontend Commands
+## Development checks
 
-From the `frontend` directory:
+Run `npm run lint --prefix frontend` and `npm run build --prefix frontend`. Use `npm run preview --prefix frontend` to inspect the production build. The backend has no automated test suite wired to `npm test` yet.
 
-```bash
-npm run dev       # Start the Vite development server
-npm run build     # Create a production build
-npm run lint      # Run ESLint
-npm run preview   # Preview the production build
-```
-
----
-# I Am working with the `sign up` page which is not working properly
-
-
-## You can check the Architecture diagram here
-[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/papu9679/online-assessment-platform?utm_source=readme&utm_medium=badge)
+For an end-to-end check, generate a quiz with a test account, open its email link while signed out, sign in, and verify that the timer waits for **Continue**. Reopen the link during the attempt and after submission to check both destinations.

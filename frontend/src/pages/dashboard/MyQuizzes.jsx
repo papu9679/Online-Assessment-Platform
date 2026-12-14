@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-import QuizCard from "../../components/dashboard/QuizCard";
+import QuizCard from "../../components/dashboard/QuizCard.jsx";
 
 function MyQuizzes() {
   const [quizzes, setQuizzes] = useState([]);
@@ -99,8 +99,8 @@ function MyQuizzes() {
 
       {/* Header */}
       <div>
-        <p className="text-sm font-black uppercase tracking-[0.18em] text-indigo-600">Your practice library</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+        <p className="text-sm font-black uppercase tracking-[0.18em] text-accent">Your practice library</p>
+        <h1 className="mt-2 text-3xl font-black tracking-tight text-heading sm:text-4xl">
           My Quizzes
         </h1>
 
@@ -127,7 +127,7 @@ function MyQuizzes() {
               ${
                 filter === item
                   ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20"
-                  : "border border-slate-200 bg-white text-slate-500 hover:border-indigo-200 hover:text-indigo-700"
+                  : "border border-slate-200 bg-panel text-slate-500 hover:border-indigo-200 hover:text-accent"
               }
             `}
           >
@@ -156,7 +156,7 @@ function MyQuizzes() {
 
         </div>
       ) : (
-        <div className="rounded-[1.5rem] border border-slate-200 bg-white p-10 text-center shadow-sm">
+        <div className="rounded-[1.5rem] border border-slate-200 bg-panel p-10 text-center shadow-sm">
 
           <p className="text-slate-400">
             No quizzes found.

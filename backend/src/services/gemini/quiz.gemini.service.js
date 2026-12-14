@@ -76,8 +76,9 @@ const generateQuizWithGemini = async (quizConfig) => {
                     `;
 
 	try {
+		const model = 'gemini-3.8-flash';
 		const response = await ai.models.generateContent({
-			model: 'gemini-3.8-flash',
+			model,
 
 			contents: prompt,
 
@@ -89,7 +90,7 @@ const generateQuizWithGemini = async (quizConfig) => {
 
 		const quiz = JSON.parse(response.text);
 
-		return quiz;
+		return { quiz, modelName: response.modelVersion || model };
 	} catch (error) {
 		console.error('Gemini Quiz Generation Error:', error.message);
 

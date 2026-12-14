@@ -1,11 +1,11 @@
 function QuizHeader({ title, difficulty }) {
   return (
     <div>
-      <p className="text-xs font-black uppercase tracking-[0.2em] text-indigo-600">
+      <p className="text-xs font-black uppercase tracking-[0.2em] text-accent">
         {difficulty}
       </p>
 
-      <h1 className="mt-2 text-2xl font-black text-slate-900">
+      <h1 className="mt-2 text-2xl font-black text-heading">
         {title}
       </h1>
     </div>

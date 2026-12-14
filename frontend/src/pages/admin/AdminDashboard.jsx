@@ -30,34 +30,34 @@ function AdminDashboard() {
 			'Users',
 			data?.stats.users || 0,
 			'People with a Assessly account',
-			'bg-indigo-50 text-indigo-700',
+			'bg-indigo-50 text-accent',
 		],
 		[
 			'Quizzes',
 			data?.stats.quizzes || 0,
 			'AI-generated learning sets',
-			'bg-orange-50 text-orange-700',
+			'bg-orange-50 text-orange-ink',
 		],
 		[
 			'Attempts',
 			data?.stats.attempts || 0,
 			'Practice sessions started',
-			'bg-emerald-50 text-emerald-700',
+			'bg-emerald-50 text-emerald-ink',
 		],
 		[
 			'Completed',
 			data?.stats.completedAttempts || 0,
 			'Finished assessments',
-			'bg-violet-50 text-violet-700',
+			'bg-violet-50 text-violet-ink',
 		],
 	];
 
 	return (
-		<main className="min-h-[calc(100vh-73px)] bg-[#f8f7f3] px-5 py-10 text-slate-900 sm:px-8">
+		<main className="min-h-[calc(100vh-73px)] bg-canvas px-5 py-10 text-heading sm:px-8">
 			<div className="mx-auto max-w-6xl">
 				<div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 					<div>
-						<p className="text-sm font-black uppercase tracking-[0.18em] text-orange-600">
+						<p className="text-sm font-black uppercase tracking-[0.18em] text-orange-ink">
 							Control center
 						</p>
 						<h1 className="mt-2 text-4xl font-black tracking-tight">
@@ -67,13 +67,13 @@ function AdminDashboard() {
 							A calm, high-level view of activity across the platform.
 						</p>
 					</div>
-					<span className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-black uppercase tracking-wider text-orange-700">
+					<span className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-black uppercase tracking-wider text-orange-ink">
 						ADMIN ACCESS
 					</span>
 				</div>
 
 				{error && (
-					<div className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">
+					<div className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-ink">
 						{error}
 					</div>
 				)}
@@ -82,7 +82,7 @@ function AdminDashboard() {
 					{cards.map(([label, value, description, color]) => (
 						<div
 							key={label}
-							className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10"
+							className="rounded-[1.5rem] border border-slate-200 bg-panel p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10"
 						>
 							<div
 								className={`inline-flex rounded-xl px-3 py-2 text-xs font-black uppercase tracking-wider ${color}`}

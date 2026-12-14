@@ -5,7 +5,7 @@ import DashboardSidebar from "../components/dashboard/DashboardSidebar.jsx";
 
 function DashboardLayout() {
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-[#f8f7f3] text-slate-900">
+    <div className="min-h-[calc(100vh-64px)] bg-canvas text-heading">
       
       {/* Background Decoration */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -22,7 +22,7 @@ function DashboardLayout() {
           className="
             w-full
             border-b border-slate-200/80
-            bg-white/60
+            bg-panel/60
             backdrop-blur-xl
             md:sticky
             md:top-16

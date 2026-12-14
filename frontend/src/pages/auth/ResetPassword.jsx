@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import FormError from '../components/FormError.jsx';
-import FormSuccess from '../components/FormSuccess.jsx';
+import FormError from '../../components/feedback/FormError.jsx';
+import FormSuccess from '../../components/feedback/FormSuccess.jsx';
 
 function ResetPassword() {
 	const [newPassword, setNewPassword] = useState('');
@@ -62,7 +62,7 @@ function ResetPassword() {
 	};
 
 	return (
-		<main className="relative flex min-h-[calc(100vh-73px)] items-center justify-center overflow-hidden bg-[#f8f7f3] px-6 py-12 text-slate-900">
+		<main className="relative flex min-h-[calc(100vh-73px)] items-center justify-center overflow-hidden bg-canvas px-6 py-12 text-heading">
 			{/* ================= BACKGROUND ================= */}
 			<div className="pointer-events-none absolute inset-0 overflow-hidden">
 				{/* Animated Violet Glow */}
@@ -79,7 +79,7 @@ function ResetPassword() {
 					className="absolute inset-0 opacity-[0.03]"
 					style={{
 						backgroundImage:
-							'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
+							'linear-gradient(var(--color-slate-200) 1px, transparent 1px), linear-gradient(90deg, var(--color-slate-200) 1px, transparent 1px)',
 						backgroundSize: '50px 50px',
 					}}
 				/>
@@ -89,14 +89,14 @@ function ResetPassword() {
 			<div className="relative z-10 w-full max-w-md">
 				{/* Badge */}
 				<div className="mb-6 text-center">
-					<div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold text-indigo-700 backdrop-blur-xl">
+					<div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold text-accent backdrop-blur-xl">
 						<span className="h-2 w-2 animate-pulse rounded-full bg-violet-400" />
 						Secure Password Reset
 					</div>
 				</div>
 
 				{/* ================= CARD ================= */}
-				<div className="group relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/75 p-8 shadow-2xl shadow-slate-900/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 sm:p-10">
+				<div className="group relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-panel/75 p-8 shadow-2xl shadow-slate-900/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 sm:p-10">
 					{/* Card Glow */}
 					<div className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-violet-500/10 blur-3xl transition-all duration-500 group-hover:bg-violet-500/20" />
 
@@ -134,7 +134,7 @@ function ResetPassword() {
 						<div>
 							<label
 								htmlFor="newPassword"
-								className="mb-2 block text-sm font-medium text-slate-300"
+								className="mb-2 block text-sm font-medium text-slate-600"
 							>
 								New Password
 							</label>
@@ -164,7 +164,7 @@ function ResetPassword() {
 									value={newPassword}
 									onChange={(e) => setNewPassword(e.target.value)}
 									required
-									className="w-full rounded-xl border border-white/10 bg-slate-900/70 py-3.5 pl-12 pr-4 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-600 hover:border-white/20 focus:border-violet-500/60 focus:bg-slate-900 focus:ring-4 focus:ring-violet-500/10"
+									className="w-full rounded-xl border border-slate-200 bg-slate-900/70 py-3.5 pl-12 pr-4 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-600 hover:border-slate-200/20 focus:border-violet-500/60 focus:bg-slate-900 focus:ring-4 focus:ring-violet-500/10"
 								/>
 							</div>
 						</div>
@@ -173,7 +173,7 @@ function ResetPassword() {
 						<div>
 							<label
 								htmlFor="confirmPassword"
-								className="mb-2 block text-sm font-medium text-slate-300"
+								className="mb-2 block text-sm font-medium text-slate-600"
 							>
 								Confirm Password
 							</label>
@@ -206,7 +206,7 @@ function ResetPassword() {
 									className={`w-full rounded-xl border bg-slate-900/70 py-3.5 pl-12 pr-4 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-600 focus:bg-slate-900 focus:ring-4 ${
 										error
 											? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/10'
-											: 'border-white/10 hover:border-white/20 focus:border-violet-500/60 focus:ring-violet-500/10'
+											: 'border-slate-200 hover:border-slate-200/20 focus:border-violet-500/60 focus:ring-violet-500/10'
 									}`}
 								/>
 							</div>
@@ -216,7 +216,7 @@ function ResetPassword() {
 						</div>
 
 						{/* Password Hint */}
-						<div className="rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3">
+						<div className="rounded-xl border border-slate-200/5 bg-white/[0.02] px-4 py-3">
 							<p className="text-xs leading-5 text-slate-500">
 								Choose a strong password that you don't use on other accounts.
 							</p>
@@ -275,3 +275,4 @@ function ResetPassword() {
 }
 
 export default ResetPassword;
+

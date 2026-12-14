@@ -4,7 +4,7 @@ function QuizGenerating() {
 	return (
 		<div
 			className="relative overflow-hidden rounded-4xl border border-slate-200
-      bg-white px-6 py-16 shadow-2xl
+      bg-panel px-6 py-16 shadow-2xl
       shadow-slate-900/10 backdrop-blur-xl
       animate-[fadeIn_0.5s_ease-out] sm:px-10"
 		>
@@ -49,7 +49,7 @@ function QuizGenerating() {
 				{/* Small Label */}
 				<p
 					className="mb-3 text-xs font-semibold uppercase
-          tracking-[0.25em] text-indigo-600"
+          tracking-[0.25em] text-accent"
 				>
 					AI is working
 				</p>
@@ -57,7 +57,7 @@ function QuizGenerating() {
 				{/* Main Heading */}
 				<h2
 					className="text-2xl font-bold tracking-tight
-          text-slate-900 sm:text-3xl"
+          text-heading sm:text-3xl"
 				>
 					Building your quiz
 					<span className="inline-flex w-8 justify-start">
@@ -123,11 +123,11 @@ function LoadingStep({ icon, text, delay }) {
 			style={{
 				animationDelay: delay,
 			}}
-			className="rounded-xl border border-white/[0.07]
+			className="rounded-xl border border-slate-200/[0.07]
       bg-slate-50 px-3 py-4
       animate-pulse"
 		>
-			<div className="text-lg text-indigo-600">{icon}</div>
+			<div className="text-lg text-accent">{icon}</div>
 
 			<p className="mt-2 text-xs text-slate-500">{text}</p>
 		</div>

@@ -23,6 +23,7 @@ function AuthContextProvider({ children }) {
             }
             if(data){
                 setUser(data.user);
+                return data.user;
             }
         }
         catch {

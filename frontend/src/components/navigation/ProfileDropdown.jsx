@@ -36,7 +36,7 @@ function ProfileDropdown({ user, logout }) {
 				onClick={() => setIsOpen((prev) => !prev)}
 				className="flex h-10 w-10 items-center justify-center rounded-full
         border border-indigo-200 bg-indigo-50
-        text-sm font-semibold text-indigo-700
+        text-sm font-semibold text-accent
         transition-all duration-300 cursor-pointer
         hover:scale-105 hover:border-indigo-400 hover:bg-indigo-100"
 			>
@@ -48,7 +48,7 @@ function ProfileDropdown({ user, logout }) {
 				className={`
           absolute right-0 top-14 w-64 origin-top-right
           rounded-2xl border border-slate-200
-          bg-white p-2 shadow-2xl
+          bg-panel p-2 shadow-2xl
           shadow-slate-900/10 backdrop-blur-xl
           transition-all duration-200
 
@@ -61,12 +61,12 @@ function ProfileDropdown({ user, logout }) {
 			>
 				{/* User Info */}
 				<div className="border-b border-slate-200 px-3 py-3">
-					<p className="font-semibold text-slate-900">{user?.name}</p>
+					<p className="font-semibold text-heading">{user?.name}</p>
 
 					<p className="mt-0.5 truncate text-xs text-slate-400">
 						{user?.email}
 					</p>
-					<span className="mt-2 inline-flex rounded-full bg-indigo-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-indigo-700">
+					<span className="mt-2 inline-flex rounded-full bg-indigo-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-accent">
 						{user?.role || 'USER'}
 					</span>
 				</div>
@@ -78,7 +78,7 @@ function ProfileDropdown({ user, logout }) {
 					className="mt-2 flex items-center gap-3 rounded-xl
           px-3 py-2.5 text-sm text-slate-600
           transition-all duration-200
-          hover:bg-slate-50 hover:text-slate-900"
+          hover:bg-slate-50 hover:text-heading"
 				>
 					<span className="text-lg">👤</span>
 
@@ -92,7 +92,7 @@ function ProfileDropdown({ user, logout }) {
 					className="flex items-center gap-3 rounded-xl
           px-3 py-2.5 text-sm text-slate-600
           transition-all duration-200
-          hover:bg-slate-50 hover:text-slate-900"
+          hover:bg-slate-50 hover:text-heading"
 				>
 					<span className="text-lg">✏️</span>
 
@@ -105,9 +105,9 @@ function ProfileDropdown({ user, logout }) {
 				<button
 					onClick={handleLogout}
 					className="flex w-full items-center gap-3 rounded-xl
-          px-3 py-2.5 text-left text-sm text-red-600
+          px-3 py-2.5 text-left text-sm text-red-ink
           transition-all duration-200 cursor-pointer
-          hover:bg-red-50 hover:text-red-700"
+          hover:bg-red-50 hover:text-red-ink"
 				>
 					<span className="text-lg">↪</span>
 

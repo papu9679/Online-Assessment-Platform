@@ -61,10 +61,10 @@ function Analytics() {
 		<div className="space-y-8">
 			{/* Header */}
 			<div>
-				<p className="text-sm font-black uppercase tracking-[0.18em] text-orange-600">
+				<p className="text-sm font-black uppercase tracking-[0.18em] text-orange-ink">
 					Your progress, decoded
 				</p>
-				<h1 className="mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+				<h1 className="mt-2 text-3xl font-black tracking-tight text-heading sm:text-4xl">
 					Analytics
 				</h1>
 

@@ -22,13 +22,13 @@ function CustomTooltip({ active, payload }) {
       className="
         rounded-xl
         border border-slate-200
-        bg-white
+        bg-panel
         px-4 py-3
         shadow-xl
         backdrop-blur-md
       "
     >
-      <p className="font-bold text-slate-900">
+      <p className="font-bold text-heading">
         {quiz.title}
       </p>
 
@@ -36,7 +36,7 @@ function CustomTooltip({ active, payload }) {
         {quiz.topic} • {quiz.difficulty}
       </p>
 
-      <p className="mt-2 text-sm font-bold text-indigo-600">
+      <p className="mt-2 text-sm font-bold text-accent">
         {quiz.score} / {quiz.totalQuestions} ({quiz.percentage}%)
       </p>
 
@@ -50,8 +50,8 @@ function CustomTooltip({ active, payload }) {
 function ScoreTrend({ scoreTrend = [] }) {
   if (!scoreTrend.length) {
     return (
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-black text-slate-900">
+      <div className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm">
+        <h2 className="text-lg font-black text-heading">
           Quiz Score Trend
         </h2>
 
@@ -68,11 +68,11 @@ function ScoreTrend({ scoreTrend = [] }) {
   }));
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm">
 
       {/* Header */}
       <div>
-        <h2 className="text-lg font-black text-slate-900">
+        <h2 className="text-lg font-black text-heading">
           Quiz Score Trend
         </h2>
 
@@ -95,14 +95,14 @@ function ScoreTrend({ scoreTrend = [] }) {
           >
             <CartesianGrid
               strokeDasharray="4 4"
-              stroke="#e2e8f0"
+              stroke="var(--color-slate-200)"
             />
 
             <XAxis
               dataKey="quizNumber"
-              stroke="#64748b"
+              stroke="var(--color-slate-500)"
               tick={{
-                fill: "#64748b",
+                fill: "var(--color-slate-500)",
                 fontSize: 12,
               }}
               axisLine={false}
@@ -112,9 +112,9 @@ function ScoreTrend({ scoreTrend = [] }) {
             <YAxis
               domain={[0, 100]}
               tickFormatter={(value) => `${value}%`}
-              stroke="#64748b"
+              stroke="var(--color-slate-500)"
               tick={{
-                fill: "#64748b",
+                fill: "var(--color-slate-500)",
                 fontSize: 12,
               }}
               axisLine={false}
@@ -129,18 +129,18 @@ function ScoreTrend({ scoreTrend = [] }) {
             <Line
               type="monotone"
               dataKey="percentage"
-              stroke="#4f46e5"
+              stroke="var(--color-accent)"
               strokeWidth={3}
               dot={{
                 r: 5,
-                fill: "#ffffff",
-                stroke: "#4f46e5",
+                fill: "var(--color-panel)",
+                stroke: "var(--color-accent)",
                 strokeWidth: 3,
               }}
               activeDot={{
                 r: 8,
-                fill: "#4f46e5",
-                stroke: "#c7d2fe",
+                fill: "var(--color-accent)",
+                stroke: "var(--color-indigo-200)",
                 strokeWidth: 3,
               }}
             />

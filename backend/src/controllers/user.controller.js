@@ -44,7 +44,7 @@ export const updateProfile = async (req, res) => {
 				name: name.trim(),
 			},
 			{
-				new: true,
+				returnDocument: 'after',
 				runValidators: true,
 			},
 		).select('-password');
@@ -143,7 +143,7 @@ export const uploadProfilePicture = async (req, res) => {
 				profilePic: req.file.filename,
 			},
 			{
-				new: true,
+				returnDocument: 'after',
 			},
 		).select('-password');
 

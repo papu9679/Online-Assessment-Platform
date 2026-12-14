@@ -3,19 +3,19 @@ import { Link } from 'react-router';
 
 function RecentQuizzes({ quizzes = [] }) {
 	return (
-		<section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+		<section className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm">
 			<div className="flex items-center justify-between gap-4">
 				<div>
-					<p className="text-xs font-black uppercase tracking-[0.18em] text-indigo-600">
+					<p className="text-xs font-black uppercase tracking-[0.18em] text-accent">
 						Keep going
 					</p>
-					<h2 className="mt-1 text-xl font-black text-slate-900">
+					<h2 className="mt-1 text-xl font-black text-heading">
 						Recent quizzes
 					</h2>
 				</div>
 				<Link
 					to="/dashboard/quizzes"
-					className="text-sm font-bold text-indigo-600 hover:text-indigo-800"
+					className="text-sm font-bold text-accent hover:text-accent"
 				>
 					See all →
 				</Link>
@@ -29,7 +29,7 @@ function RecentQuizzes({ quizzes = [] }) {
 							className="flex items-center justify-between gap-4 py-4 transition hover:translate-x-1"
 						>
 							<div className="min-w-0">
-								<p className="truncate text-sm font-bold text-slate-800">
+								<p className="truncate text-sm font-bold text-heading">
 									{quiz.title}
 								</p>
 								<p className="mt-1 truncate text-xs text-slate-500">
@@ -49,7 +49,7 @@ function RecentQuizzes({ quizzes = [] }) {
 					</p>
 					<Link
 						to="/create-quiz"
-						className="mt-3 inline-block text-sm font-bold text-indigo-600 hover:text-indigo-800"
+						className="mt-3 inline-block text-sm font-bold text-accent hover:text-accent"
 					>
 						Create your first quiz →
 					</Link>

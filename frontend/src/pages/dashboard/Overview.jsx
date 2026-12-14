@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
 
-import AuthContext from "../../context/AuthContext";
+import AuthContext from "../../context/AuthContext.js";
 
-import StatCard from "../../components/dashboard/StatCard";
-import PerformanceCard from "../../components/dashboard/PerformanceCard";
+import StatCard from "../../components/dashboard/StatCard.jsx";
+import PerformanceCard from "../../components/dashboard/PerformanceCard.jsx";
 
 function Overview() {
   const { user } = useContext(AuthContext);
@@ -82,8 +82,8 @@ function Overview() {
 
       {/* Header */}
       <div>
-        <p className="text-sm font-black uppercase tracking-[0.18em] text-indigo-600">Your learning workspace</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+        <p className="text-sm font-black uppercase tracking-[0.18em] text-accent">Your learning workspace</p>
+        <h1 className="mt-2 text-3xl font-black tracking-tight text-heading sm:text-4xl">
           Welcome back, {user?.name || "User"} 👋
         </h1>
 
@@ -97,7 +97,7 @@ function Overview() {
 
         <StatCard
           title="Quizzes Generated"
-          value={`${stats?.generated || 0} / ${stats?.limit || 10}`}
+          value={stats?.limit === null ? `${stats.generated} · Unlimited` : `${stats?.generated || 0} / ${stats?.limit ?? 10}`}
         />
 
         <StatCard
@@ -115,7 +115,7 @@ function Overview() {
       {/* Performance */}
       <div>
 
-        <h2 className="text-xl font-black text-slate-900">
+        <h2 className="text-xl font-black text-heading">
           Performance Highlights
         </h2>
 

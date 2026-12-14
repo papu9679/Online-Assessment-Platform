@@ -72,8 +72,9 @@ const generateQuizWithOpenAI = async (quizConfig) => {
     `;
 
 	try {
+		const model = 'deepseek-v4.1-flash-1017';
 		const response = await client.chat.completions.create({
-			model: 'deepseek-v4.1-flash-1017',
+			model,
 
 			messages: [
 				{
@@ -102,7 +103,7 @@ const generateQuizWithOpenAI = async (quizConfig) => {
 
 		const quiz = JSON.parse(content);
 
-		return quiz;
+		return { quiz, modelName: response.model || model };
 	} catch (error) {
 		console.error('OpenAI Quiz Generation Error:', error.message);
 

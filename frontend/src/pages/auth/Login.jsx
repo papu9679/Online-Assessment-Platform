@@ -1,8 +1,8 @@
 import React, { useContext, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import FormError from '../components/FormError.jsx';
-import FormSuccess from '../components/FormSuccess.jsx';
-import AuthContext from '../context/AuthContext.js';
+import { Link } from 'react-router';
+import FormError from '../../components/feedback/FormError.jsx';
+import FormSuccess from '../../components/feedback/FormSuccess.jsx';
+import AuthContext from '../../context/AuthContext.js';
 
 function Login() {
 	const [email, setEmail] = useState('');
@@ -10,7 +10,6 @@ function Login() {
 	const [error, setError] = useState('');
 	const [success, setSuccess] = useState('');
 	const [loading, setLoading] = useState(false);
-	const navigate = useNavigate();
 	const { getProfile } = useContext(AuthContext);
 
 	const handleSubmit = async (event) => {
@@ -32,8 +31,8 @@ function Login() {
 			const data = await response.json();
 			if (!response.ok) throw new Error(data.message || 'Unable to sign in');
 			setSuccess(data.message || 'Signed in successfully');
-			await getProfile();
-			navigate('/');
+			// CheckUser redirects after the authenticated profile loads.
+			if (!await getProfile()) throw new Error('Could not load your profile. Please sign in again.');
 		} catch (err) {
 			setError(err.message);
 		} finally {
@@ -42,13 +41,13 @@ function Login() {
 	};
 
 	return (
-		<main className="relative flex min-h-[calc(100vh-73px)] items-center justify-center overflow-hidden bg-[#f8f7f3] px-5 py-12 text-slate-900">
+		<main className="relative flex min-h-[calc(100vh-73px)] items-center justify-center overflow-hidden bg-canvas px-5 py-12 text-heading">
 			<div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-indigo-200/50 blur-3xl" />
 			<div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-orange-200/50 blur-3xl" />
-			<div className="relative z-10 grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white/80 bg-white/70 shadow-2xl shadow-slate-900/10 backdrop-blur-xl md:grid-cols-[.85fr_1.15fr]">
+			<div className="relative z-10 grid w-full max-w-5xl overflow-hidden rounded-4xl border border-slate-200/80 bg-panel/70 shadow-2xl shadow-slate-900/10 backdrop-blur-xl md:grid-cols-[.85fr_1.15fr]">
 				<aside className="hidden flex-col justify-between bg-slate-900 p-10 text-white md:flex">
 					<div>
-						<span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-indigo-200">
+						<span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-indigo-300">
 							Assessly / MEMBER SPACE
 						</span>
 						<h2 className="mt-20 text-4xl font-black leading-tight">
@@ -70,7 +69,7 @@ function Login() {
 				<section className="relative p-7 sm:p-12">
 					<div className="mb-8 flex items-center justify-between">
 						<div>
-							<p className="text-sm font-bold text-indigo-600">Welcome back</p>
+							<p className="text-sm font-bold text-accent">Welcome back</p>
 							<h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
 								Sign in and pick up
 								<br />
@@ -89,12 +88,12 @@ function Login() {
 								value={email}
 								onChange={(event) => setEmail(event.target.value)}
 								required
-								className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+								className="mt-2 w-full rounded-2xl border border-slate-200 bg-panel px-4 py-3.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
 							/>
 						</label>
 						<label className="block text-sm font-semibold text-slate-700">
 							Password
-							<div className="mt-2 flex items-center rounded-2xl border border-slate-200 bg-white transition focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10">
+							<div className="mt-2 flex items-center rounded-2xl border border-slate-200 bg-panel transition focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10">
 								<input
 									id="password"
 									type="password"
@@ -106,7 +105,7 @@ function Login() {
 								/>
 								<Link
 									to="/forgot-password"
-									className="pr-4 text-xs font-bold text-indigo-600 hover:text-indigo-800"
+									className="pr-4 text-xs font-bold text-accent hover:text-accent"
 								>
 									Forgot?
 								</Link>
@@ -122,7 +121,7 @@ function Login() {
 							<span className="flex items-center justify-center gap-3">
 								{loading ? (
 									<>
-										<span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+										<span className="h-5 w-5 animate-spin rounded-full border-2 border-slate-200/30 border-t-white" />
 										Refreshing your space...
 									</>
 								) : (
@@ -140,7 +139,7 @@ function Login() {
 						New to Assessly?{' '}
 						<Link
 							to="/signup"
-							className="font-bold text-indigo-600 hover:text-indigo-800"
+							className="font-bold text-accent hover:text-accent"
 						>
 							Create your account
 						</Link>
@@ -149,7 +148,7 @@ function Login() {
 			</div>
 			{loading && (
 				<div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/20 backdrop-blur-sm">
-					<div className="rounded-3xl bg-white px-7 py-6 text-center shadow-2xl">
+					<div className="rounded-3xl bg-panel px-7 py-6 text-center shadow-2xl">
 						<div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-indigo-100 border-t-indigo-600" />
 						<p className="mt-4 text-sm font-bold text-slate-700">
 							Setting up your dashboard...
@@ -165,3 +164,4 @@ function Login() {
 }
 
 export default Login;
+

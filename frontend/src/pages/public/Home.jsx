@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { Link } from 'react-router';
-import AuthContext from '../context/AuthContext.js';
+import AuthContext from '../../context/AuthContext.js';
 
 function Home() {
 	const { user } = useContext(AuthContext);
@@ -10,36 +10,36 @@ function Home() {
 			'✦',
 			'Build in seconds',
 			'Turn any topic into a focused quiz with the right difficulty and question count.',
-			'bg-indigo-50 text-indigo-700',
+			'bg-indigo-50 text-accent',
 		],
 		[
 			'↗',
 			'See your momentum',
 			'Simple analytics show where you are improving and what deserves another look.',
-			'bg-orange-50 text-orange-700',
+			'bg-orange-50 text-orange-ink',
 		],
 		[
 			'◎',
 			'Practice with purpose',
 			'Each attempt becomes a small, measurable step toward your next learning goal.',
-			'bg-emerald-50 text-emerald-700',
+			'bg-emerald-50 text-emerald-ink',
 		],
 	];
 
 	return (
-		<main className="overflow-hidden bg-[#f8f7f3] text-slate-900">
-			<section className="relative px-5 pb-20 pt-14 sm:pt-20 lg:px-8 lg:pb-28">
+		<main className="overflow-x-clip bg-canvas text-heading">
+			<section className="relative grid min-h-[calc(100dvh_-_var(--nav-height))] items-center px-5 pt-14 pb-24 lg:px-[6vw]">
 				<div className="pointer-events-none absolute -left-28 top-10 h-80 w-80 rounded-full bg-indigo-200/60 blur-3xl" />
 				<div className="pointer-events-none absolute right-0 top-40 h-96 w-96 rounded-full bg-orange-200/60 blur-3xl" />
-				<div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1fr_.9fr] lg:gap-20">
+				<div className="relative mx-auto grid w-full items-center gap-24 lg:grid-cols-[1fr_.9fr] lg:gap-20">
 					<div>
-						<div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-indigo-700 shadow-sm">
+						<div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-panel/80 px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-accent shadow-sm">
 							<span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
 							Your smarter practice loop
 						</div>
-						<h1 className="mt-7 max-w-3xl text-5xl font-black leading-[.98] tracking-[-.05em] text-slate-900 sm:text-7xl">
+						<h1 className="mt-7 max-w-3xl text-5xl font-black leading-[.98] tracking-[-.05em] text-heading sm:text-7xl lg:text-[clamp(3.5rem,4.6vw,6rem)]">
 							Learn in a way that feels{' '}
-							<span className="text-indigo-600">made for you.</span>
+							<span className="text-accent">made for you.</span>
 						</h1>
 						<p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
 							Assessly turns your curiosity into interactive practice. Create a
@@ -57,44 +57,44 @@ function Home() {
 							</Link>
 							<Link
 								to={user ? '/dashboard' : '/login'}
-								className="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white/80 px-6 py-4 text-sm font-bold text-slate-700 transition hover:-translate-y-1 hover:border-indigo-200 hover:text-indigo-700"
+								className="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-panel/80 px-6 py-4 text-sm font-bold text-slate-700 transition hover:-translate-y-1 hover:border-indigo-200 hover:text-accent"
 							>
 								{user ? 'Open dashboard' : 'I already have an account'}
 							</Link>
 						</div>
 						<div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold text-slate-500">
 							<span>
-								<strong className="text-slate-900">∞</strong> topics
+								<strong className="text-heading">∞</strong> topics
 							</span>
 							<span>
-								<strong className="text-slate-900">3</strong> simple steps
+								<strong className="text-heading">3</strong> simple steps
 							</span>
 							<span>
-								<strong className="text-slate-900">24/7</strong> practice
+								<strong className="text-heading">24/7</strong> practice
 							</span>
 						</div>
 					</div>
 
-					<div className="relative mx-auto w-full max-w-md lg:mr-0">
-						<div className="absolute -right-5 -top-7 z-20 rounded-2xl border border-white bg-white px-4 py-3 shadow-xl shadow-slate-900/10 animate-bounce [animation-duration:3s]">
+					<div className="relative mx-auto w-full max-w-md lg:mr-0 lg:max-w-[min(38vw,42rem)]">
+						<div className="absolute right-1 -top-12 sm:-right-5 z-20 rounded-2xl border border-slate-200 bg-panel px-4 py-3 shadow-xl shadow-slate-900/10 animate-bounce [animation-duration:3s]">
 							<p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
 								Today's focus
 							</p>
-							<p className="mt-1 text-sm font-bold text-slate-800">
+							<p className="mt-1 text-sm font-bold text-heading">
 								Build a better habit ✨
 							</p>
 						</div>
-						<div className="rounded-[2rem] border border-white bg-white/75 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-6">
+						<div className="rounded-[2rem] border border-slate-200 bg-panel/75 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-6">
 							<div className="flex items-center justify-between border-b border-slate-100 pb-5">
 								<div>
-									<p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+									<p className="text-xs font-bold uppercase tracking-wider text-accent">
 										Quick practice
 									</p>
 									<h2 className="mt-1 text-xl font-black">
 										How curious are you?
 									</h2>
 								</div>
-								<span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+								<span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-ink">
 									Ready
 								</span>
 							</div>
@@ -130,15 +130,15 @@ function Home() {
 							</div>
 							<div className="mt-5 flex items-center justify-between text-xs font-semibold text-slate-500">
 								<span>Progress</span>
-								<span className="text-indigo-600">20%</span>
+								<span className="text-accent">20%</span>
 							</div>
 							<div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
 								<div className="h-full w-1/5 rounded-full bg-indigo-600" />
 							</div>
 						</div>
-						<div className="absolute -bottom-6 -left-7 rounded-2xl border border-white bg-white px-4 py-3 shadow-xl shadow-slate-900/10">
+						<div className="absolute top-full left-2 -mt-2 sm:-left-5 rounded-2xl border border-slate-200 bg-panel px-4 py-3 shadow-xl shadow-slate-900/10">
 							<p className="text-xs text-slate-400">Learning streak</p>
-							<p className="mt-1 text-lg font-black text-orange-600">
+							<p className="mt-1 text-lg font-black text-orange-ink">
 								7 days 🔥
 							</p>
 						</div>
@@ -146,11 +146,11 @@ function Home() {
 				</div>
 			</section>
 
-			<section className="border-y border-slate-200/80 bg-white/45 px-5 py-20 lg:px-8">
-				<div className="mx-auto max-w-7xl">
+			<section className="border-y border-slate-200/80 bg-panel/45 px-5 py-20 lg:px-[6vw]">
+				<div className="mx-auto w-full">
 					<div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 						<div>
-							<p className="text-sm font-black uppercase tracking-[0.18em] text-orange-600">
+							<p className="text-sm font-black uppercase tracking-[0.18em] text-orange-ink">
 								Why Assessly
 							</p>
 							<h2 className="mt-3 max-w-xl text-3xl font-black tracking-tight sm:text-4xl">
@@ -166,7 +166,7 @@ function Home() {
 						{features.map(([icon, title, description, color], index) => (
 							<article
 								key={title}
-								className="group rounded-[1.5rem] border border-slate-200/80 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-slate-900/10"
+								className="group rounded-[1.5rem] border border-slate-200/80 bg-panel p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-slate-900/10"
 							>
 								<div
 									className={`flex h-12 w-12 items-center justify-center rounded-2xl text-xl font-black ${color}`}
@@ -187,8 +187,8 @@ function Home() {
 				</div>
 			</section>
 
-			<section className="px-5 py-20 lg:px-8">
-				<div className="mx-auto grid max-w-7xl items-center gap-10 rounded-[2rem] bg-slate-900 px-7 py-10 text-white shadow-2xl shadow-slate-900/15 sm:px-12 lg:grid-cols-[1fr_auto]">
+			<section className="px-5 py-20 lg:px-[6vw]">
+				<div className="mx-auto grid w-full items-center gap-10 rounded-[2rem] bg-slate-900 px-7 py-10 text-white shadow-2xl shadow-slate-900/15 sm:px-12 lg:grid-cols-[1fr_auto]">
 					<div>
 						<p className="text-sm font-bold text-orange-300">
 							A simple loop that works
@@ -203,7 +203,7 @@ function Home() {
 					</div>
 					<Link
 						to={user ? '/create-quiz' : '/signup'}
-						className="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-4 text-sm font-black text-slate-900 transition hover:-translate-y-1 hover:bg-indigo-50"
+						className="inline-flex items-center justify-center rounded-2xl bg-panel px-6 py-4 text-sm font-black text-heading transition hover:-translate-y-1 hover:bg-indigo-50"
 					>
 						{user ? 'Create a quiz' : 'Join Assessly'}{' '}
 						<span className="ml-3">↗</span>
@@ -211,8 +211,8 @@ function Home() {
 				</div>
 			</section>
 
-			<footer className="border-t border-slate-200/80 px-5 py-8 lg:px-8">
-				<div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-sm text-slate-500 sm:flex-row">
+			<footer className="border-t border-slate-200/80 px-5 py-8 lg:px-[6vw]">
+				<div className="mx-auto flex w-full flex-col justify-between gap-3 text-sm text-slate-500 sm:flex-row">
 					<p>© {new Date().getFullYear()} Assessly</p>
 					<p>Made for curious minds.</p>
 				</div>

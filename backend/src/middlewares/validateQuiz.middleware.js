@@ -1,3 +1,4 @@
+import { quizLimitFor } from '../quizPolicy.js';
 import User from '../models/user.model.js';
 
 export const validateQuizRequest = async (req, res, next) => {
@@ -11,7 +12,9 @@ export const validateQuizRequest = async (req, res, next) => {
 		});
 	}
 
-	if (user.aiQuizGeneratedCount >= 10) {
+	const limit = quizLimitFor(user.role);
+	res.locals.unlimitedQuizzes = limit === null;
+	if (limit !== null && user.aiQuizGeneratedCount >= limit) {
 		return res.status(400).json({
 			message: "You've reached the quiz generation limit",
 		});

@@ -12,7 +12,7 @@ function PerformanceCard({ title, quiz }) {
         group
         rounded-2xl
         border border-slate-200
-        bg-white
+        bg-panel
         p-6
         transition-all
         duration-300
@@ -26,7 +26,7 @@ function PerformanceCard({ title, quiz }) {
 
 			{/* Quiz Info */}
 			<div className="mt-4">
-				<h2 className="text-xl font-black text-slate-900">{quiz.title}</h2>
+				<h2 className="text-xl font-black text-heading">{quiz.title}</h2>
 
 				<div className="mt-2 flex items-center gap-3 text-sm text-slate-500">
 					<span>{quiz.topic}</span>
@@ -40,7 +40,7 @@ function PerformanceCard({ title, quiz }) {
 			{/* Score */}
 			<div className="mt-6 flex items-end justify-between">
 				<div>
-					<p className="text-3xl font-black text-indigo-600">
+					<p className="text-3xl font-black text-accent">
 						{quiz.percentage}%
 					</p>
 
@@ -54,10 +54,10 @@ function PerformanceCard({ title, quiz }) {
 					className="
             text-sm
             font-medium
-            text-indigo-600
+            text-accent
             transition-colors
             duration-200
-            hover:text-indigo-800
+            hover:text-accent
           "
 				>
 					View Quiz →

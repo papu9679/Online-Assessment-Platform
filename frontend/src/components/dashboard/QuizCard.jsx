@@ -35,7 +35,7 @@ function QuizCard({ quiz }) {
         flex h-full min-h-61.25 flex-col
         rounded-2xl
         border border-slate-200
-        bg-white
+        bg-panel
         p-5
         transition-all
         duration-300
@@ -47,7 +47,7 @@ function QuizCard({ quiz }) {
 			{/* Top */}
 			<div className="flex items-start justify-between gap-4">
 				<div>
-					<h2 className="text-lg font-black text-slate-900">{title}</h2>
+					<h2 className="text-lg font-black text-heading">{title}</h2>
 
 					<p className="mt-1 text-sm text-slate-400">
 						{topic} • {difficulty}
@@ -55,7 +55,7 @@ function QuizCard({ quiz }) {
 				</div>
 
 				{/* Status */}
-				<span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
+				<span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-accent">
 					{status}
 				</span>
 			</div>
@@ -64,7 +64,7 @@ function QuizCard({ quiz }) {
 			<div className="mt-6 flex-1">
 				{status === 'COMPLETED' ? (
 					<>
-						<p className="text-2xl font-black text-indigo-600">{percentage}%</p>
+						<p className="text-2xl font-black text-accent">{percentage}%</p>
 
 						<p className="mt-1 text-sm text-slate-500">
 							{score} / {totalQuestions} correct
@@ -92,9 +92,9 @@ function QuizCard({ quiz }) {
 					className="
             text-sm
             font-medium
-            text-indigo-600
+            text-accent
             transition
-            hover:text-indigo-800
+            hover:text-accent
           "
 				>
 					{actionText} →

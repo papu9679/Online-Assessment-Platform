@@ -5,8 +5,8 @@ import generateQuizWithOpenAI from "./openAI/quiz.openAI.service.js";
 
 const quizServices = [
 	generateQuizWithGemini,
+	generateQuizWithOmnix,
 	generateQuizWithOpenAI,
-	generateQuizWithOmnix
 	// generateQuizWithGroq,
 ];
 
@@ -15,11 +15,7 @@ export const generateQuizFromAI = async (quizConfig) => {
 		try {
 			console.log(`Trying ${service.name}...`);
 
-			const quiz = await service(quizConfig);
-
-			console.log('Quiz generated successfully:', quiz);
-
-			return quiz;
+			return await service(quizConfig);
 		} catch (error) {
 			console.error(`${service.name} failed:`, error.message);
 		}

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
-import FormError from '../FormError.jsx';
+import FormError from '../feedback/FormError.jsx';
 
-function QuizReady({ quiz }) {
+function QuizReady({ quiz, buttonLabel = 'Start Quiz' }) {
 	const [error, setError] = useState('');
 	const [starting, setStarting] = useState(false);
 
@@ -28,11 +28,11 @@ function QuizReady({ quiz }) {
 			const res = await fetch(api, options);
 			const data = await res.json();
 
-			if (!res.ok) {
+			if (!res.ok && res.status !== 409) {
 				throw new Error(data.message || 'Failed to start Quiz');
 			}
 
-			// navigation. => /// v.v.v.imp
+			// Another tab may have started this quiz already.
 			navigate(`/quiz/${quizId}/attempt`);
 		} catch (err) {
 			setError(err.message);
@@ -42,7 +42,7 @@ function QuizReady({ quiz }) {
 	};
 
 	return (
-		<div className="relative overflow-hidden rounded-4xl border border-emerald-200 bg-white px-6 py-12 shadow-2xl shadow-slate-900/10 backdrop-blur-xl animate-[fadeIn_0.5s_ease-out] sm:px-10">
+		<div className="relative overflow-hidden rounded-4xl border border-emerald-200 bg-panel px-6 py-12 shadow-2xl shadow-slate-900/10 backdrop-blur-xl animate-[fadeIn_0.5s_ease-out] sm:px-10">
 			{/* Background Glow */}
 			<div className="pointer-events-none absolute left-1/2 top-20 h-72 w-72 -translate-x-1/2 rounded-full bg-violet-600/10 blur-[100px]" />
 
@@ -67,7 +67,7 @@ function QuizReady({ quiz }) {
 				</p>
 
 				{/* Heading */}
-				<h2 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+				<h2 className="text-2xl font-black tracking-tight text-heading sm:text-3xl">
 					Your quiz is ready!
 				</h2>
 
@@ -83,24 +83,24 @@ function QuizReady({ quiz }) {
 						Your Challenge
 					</p>
 
-					<h3 className="mt-2 text-xl font-black text-slate-900">
+					<h3 className="mt-2 text-xl font-black text-heading">
 						{quiz.title}
 					</h3>
 
 					{/* Quiz Info */}
 					<div className="mt-6 flex flex-wrap justify-center gap-2">
 						{/* Difficulty */}
-						<span className="rounded-lg border border-violet-500/20 bg-violet-500/10 px-3 py-2 text-xs font-bold text-indigo-700">
+						<span className="rounded-lg border border-violet-500/20 bg-violet-500/10 px-3 py-2 text-xs font-bold text-accent">
 							{quiz.difficulty}
 						</span>
 
 						{/* Questions */}
-						<span className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
+						<span className="rounded-lg border border-slate-200 bg-panel px-3 py-2 text-xs text-slate-600">
 							{quiz.questions?.length || 10} Questions
 						</span>
 
 						{/* Timer */}
-						<span className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
+						<span className="rounded-lg border border-slate-200 bg-panel px-3 py-2 text-xs text-slate-600">
 							{quiz.questionTimer}s / question
 						</span>
 					</div>
@@ -126,10 +126,10 @@ function QuizReady({ quiz }) {
 					className="group relative mt-8 w-full max-w-lg  overflow-hidden rounded-2xl  bg-indigo-600 px-6 py-4  text-sm font-bold text-white  shadow-xl shadow-indigo-500/20  transition-all duration-300  hover:-translate-y-0.5  hover:bg-indigo-700  hover:shadow-indigo-500/30  disabled:cursor-wait disabled:opacity-70"
 				>
 					{/* Shine */}
-					<span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+					<span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-panel/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
 					<span className="relative flex items-center justify-center gap-2">
-						{starting ? 'Starting your quiz...' : 'Start Quiz'}
+						{starting ? 'Starting your quiz...' : buttonLabel}
 
 						{!starting && (
 							<span className="transition-transform duration-300 group-hover:translate-x-1">

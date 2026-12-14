@@ -10,7 +10,6 @@ import welcomeEmail from '../emails/welcome.js';
 const signup = async (req, res) => {
 	try {
 		const { name, email, password } = req.body;
-		const user = req.body;
 
 		// check user exist or not
 		const checkUser = await User.findOne({ email });
@@ -21,9 +20,9 @@ const signup = async (req, res) => {
 		}
 
 		// hashing the password
-		const hashedPwd = await hash(user.password, 10);
+		const hashedPwd = await hash(password, 10);
 
-		const newUser = { ...user, password: hashedPwd };
+		const newUser = { name, email, password: hashedPwd };
 
 		// store it in db
 		const db_res = await User.create(newUser);
@@ -32,9 +31,9 @@ const signup = async (req, res) => {
 		const to = email;
 		const subject = 'Welcome to Assessly!';
 		const loginLink = `${process.env.FRONTEND_BASE_URL}/login`;
-		// const html = welcomeEmail(name, loginLink);
+		const html = welcomeEmail(name, loginLink);
 
-		// const mail = await sendEmail(to, subject, html);
+		const mail = await sendEmail(to, subject, html);
 
 		// console.log(mail);
 

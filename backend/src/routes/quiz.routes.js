@@ -22,8 +22,8 @@ router.use(verifyToken);
 // Generate AI Quiz
 router.post(
 	'/generate',
-	quizGenerationLimiter,
 	validateQuizRequest,
+	quizGenerationLimiter,
 	generateQuiz,
 );
 

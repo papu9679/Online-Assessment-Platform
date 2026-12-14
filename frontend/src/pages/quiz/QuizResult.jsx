@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import ResultStat from "../components/quiz/ResultStat.jsx";
+import ResultStat from "../../components/quiz/ResultStat.jsx";
 
 function QuizResult() {
   const { quizId } = useParams();
@@ -116,7 +116,7 @@ function QuizResult() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f8f7f3]">
+      <div className="flex min-h-screen items-center justify-center bg-canvas">
         <p className="text-slate-400">
           Loading your result...
         </p>
@@ -131,7 +131,7 @@ function QuizResult() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f8f7f3]">
+      <div className="flex min-h-screen items-center justify-center bg-canvas">
         <p className="text-red-400">
           {error}
         </p>
@@ -170,7 +170,7 @@ function QuizResult() {
   // =====================================================
 
   return (
-    <main className="min-h-screen bg-[#f8f7f3] px-5 py-12 text-slate-900">
+    <main className="min-h-screen bg-canvas px-5 py-12 text-heading">
 
       <div className="mx-auto max-w-4xl">
 
@@ -204,7 +204,7 @@ function QuizResult() {
         {/* SCORE CARD */}
         {/* ================================================= */}
 
-        <div className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8">
+        <div className="mt-10 overflow-hidden rounded-3xl border border-slate-200 bg-slate-900/60 p-6 sm:p-8">
 
           <div className="flex flex-col items-center justify-between gap-8 sm:flex-row">
 
@@ -219,7 +219,7 @@ function QuizResult() {
 
               <div className="mt-2 flex items-end justify-center gap-2 sm:justify-start">
 
-                <span className="text-6xl font-bold tracking-tight text-white">
+                <span className="text-6xl font-bold tracking-tight text-heading">
                   {Math.round(attempt.percentage)}
                 </span>
 
@@ -262,17 +262,17 @@ function QuizResult() {
 
           {/* Difficulty */}
 
-          <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6">
+          <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-200 pt-6">
 
-            <span className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs text-slate-300">
+            <span className="rounded-full border border-slate-200 bg-white/[0.03] px-4 py-2 text-xs text-slate-600">
               {quiz.difficulty}
             </span>
 
-            <span className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs text-slate-300">
+            <span className="rounded-full border border-slate-200 bg-white/[0.03] px-4 py-2 text-xs text-slate-600">
               {totalQuestions} Questions
             </span>
 
-            <span className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs text-slate-300">
+            <span className="rounded-full border border-slate-200 bg-white/[0.03] px-4 py-2 text-xs text-slate-600">
               {quiz.questionTimer}s / Question
             </span>
 
@@ -326,7 +326,7 @@ function QuizResult() {
               return (
                 <div
                   key={index}
-                  className="rounded-2xl border border-white/10 bg-slate-900/50 p-5 sm:p-6"
+                  className="rounded-2xl border border-slate-200 bg-slate-900/50 p-5 sm:p-6"
                 >
 
                   {/* Question */}
@@ -339,7 +339,7 @@ function QuizResult() {
 
                     <div className="flex-1">
 
-                      <h3 className="font-medium leading-7 text-white">
+                      <h3 className="font-medium leading-7 text-heading">
                         {question.question}
                       </h3>
 
@@ -351,9 +351,9 @@ function QuizResult() {
 
                         {/* Your Answer */}
 
-                        <div className="rounded-xl border border-white/10 bg-white/2 p-4">
+                        <div className="rounded-xl border border-slate-200 bg-panel/2 p-4">
 
-                          <p className="text-xs uppercase tracking-wider text-slate-300">
+                          <p className="text-xs uppercase tracking-wider text-slate-600">
                             Your Answer
                           </p>
 
@@ -415,7 +415,7 @@ function QuizResult() {
 
           <Link
             to="/dashboard"
-            className="rounded-xl border border-white/10 bg-white/3 px-6 py-3 text-center text-sm font-semibold text-slate-300 transition hover:bg-white/[0.07]"
+            className="rounded-xl border border-slate-200 bg-white/3 px-6 py-3 text-center text-sm font-semibold text-slate-600 transition hover:bg-white/[0.07]"
           >
             Go to Dashboard
           </Link>
@@ -437,3 +437,4 @@ function QuizResult() {
 
 
 export default QuizResult;
+

@@ -29,7 +29,7 @@ function DashboardSidebar() {
 					Workspace
 				</p>
 
-				<h2 className="text-xl font-black tracking-tight text-slate-900">
+				<h2 className="text-xl font-black tracking-tight text-heading">
 					Dashboard
 				</h2>
 
@@ -83,8 +83,8 @@ function DashboardSidebar() {
 
                 ${
 									isActive
-										? 'bg-indigo-50 text-indigo-700'
-										: 'text-slate-500 hover:bg-white hover:text-slate-900'
+										? 'bg-indigo-50 text-accent'
+										: 'text-slate-500 hover:bg-panel hover:text-heading'
 								}
               `
 						}
@@ -98,7 +98,7 @@ function DashboardSidebar() {
                     bottom-0
                     left-4
                     right-4
-                    h-[2px]
+                    h-0.5
                     rounded-full
                     bg-indigo-600
                     transition-all
@@ -109,7 +109,7 @@ function DashboardSidebar() {
                     md:right-auto
                     md:top-2
                     md:h-auto
-                    md:w-[3px]
+                    md:w-0.75
 
                     ${isActive ? 'opacity-100' : 'opacity-0'}
                   `}
@@ -130,7 +130,7 @@ function DashboardSidebar() {
 
                     ${
 											isActive
-												? 'bg-indigo-100 text-indigo-700'
+												? 'bg-indigo-100 text-accent'
 												: 'bg-slate-100 text-slate-500 group-hover:text-slate-700'
 										}
                   `}
@@ -148,7 +148,7 @@ function DashboardSidebar() {
 
 			{/* Bottom Message - Desktop Only */}
 			<div className="mt-auto hidden p-4 md:block">
-				<div className="rounded-2xl border border-slate-200 bg-white p-4">
+				<div className="rounded-2xl border border-slate-200 bg-panel p-4">
 					<p className="text-xs font-semibold text-slate-700">Keep learning</p>
 
 					<p className="mt-1 text-xs leading-relaxed text-slate-500">

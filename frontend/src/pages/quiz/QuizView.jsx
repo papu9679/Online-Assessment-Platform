@@ -98,7 +98,7 @@ function QuizView() {
 	// --------------------------------------------------
 	if (loading) {
 		return (
-			<div className="min-h-screen bg-[#f8f7f3] p-8 text-slate-500">
+			<div className="min-h-screen bg-canvas p-8 text-slate-500">
 				Loading quiz...
 			</div>
 		);
@@ -109,7 +109,7 @@ function QuizView() {
 	// --------------------------------------------------
 	if (error) {
 		return (
-			<div className="min-h-screen bg-[#f8f7f3] p-8">
+			<div className="min-h-screen bg-canvas p-8">
 				<div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-5 text-red-300">
 					{error}
 				</div>
@@ -118,7 +118,7 @@ function QuizView() {
 	}
 
 	return (
-		<div className="min-h-screen bg-[#f8f7f3] px-4 py-8 text-slate-900">
+		<div className="min-h-screen bg-canvas px-4 py-8 text-heading">
 			<div className="mx-auto max-w-5xl space-y-8">
 				{/* Header */}
 				<div>
@@ -137,7 +137,7 @@ function QuizView() {
             justify-between
             gap-4
             rounded-2xl
-            border border-white/10
+            border border-slate-200
             bg-white/3
             p-5
           "
@@ -181,7 +181,7 @@ function QuizView() {
 								key={questionIndex}
 								className="
                   rounded-2xl
-                  border border-white/10
+                  border border-slate-200
                   bg-white/3
                   p-6
                 "
@@ -203,7 +203,7 @@ function QuizView() {
 										const isSelected = optionIndex === selectedOption;
 
 										let optionClass =
-											'border-white/10 bg-slate-950/30 text-slate-300';
+											'border-slate-200 bg-slate-50 text-slate-600';
 
 										if (isCorrect) {
 											optionClass =
@@ -257,3 +257,4 @@ function QuizView() {
 }
 
 export default QuizView;
+

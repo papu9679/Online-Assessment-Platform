@@ -7,7 +7,7 @@ function StatCard({ title, value }) {
         group
         rounded-2xl
         border border-slate-200
-        bg-white
+        bg-panel
         p-5
         transition-all
         duration-300
@@ -24,7 +24,7 @@ function StatCard({ title, value }) {
       </p>
 
       {/* Value */}
-      <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900">
+      <h2 className="mt-3 text-3xl font-black tracking-tight text-heading">
         {value}
       </h2>
 
