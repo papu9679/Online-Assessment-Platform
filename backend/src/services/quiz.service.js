@@ -4,7 +4,7 @@ import generateQuizWithOpenAI from "./openAI/quiz.openAI.service.js";
 // import generateQuizWithGroq from "./groq/quiz.groq.service.js";
 
 const quizServices = [
-	generateQuizWithGemini,
+	// generateQuizWithGemini,
 	generateQuizWithOmnix,
 	generateQuizWithOpenAI,
 	// generateQuizWithGroq,
