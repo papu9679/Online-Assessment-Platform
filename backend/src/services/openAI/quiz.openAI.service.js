@@ -73,27 +73,30 @@ const generateQuizWithOpenAI = async (quizConfig, signal) => {
 
 	try {
 		const model = 'deepseek-v4.1-flash-1017';
-		const response = await client.chat.completions.create({
-			model,
+		const response = await client.chat.completions.create(
+			{
+				model,
 
-			messages: [
-				{
-					role: 'system',
-					content: `You are a quiz generator.
+				messages: [
+					{
+						role: 'system',
+						content: `You are a quiz generator.
                     Return a valid JSON object matching this schema:
                     ${JSON.stringify(quizSchema)}`,
-				},
-				{
-					role: 'user',
-					content: prompt,
-				},
-			],
+					},
+					{
+						role: 'user',
+						content: prompt,
+					},
+				],
 
-			// Request JSON output
-			response_format: {
-				type: 'json_object',
+				// Request JSON output
+				response_format: {
+					type: 'json_object',
+				},
 			},
-		}, { signal, maxRetries: 0 });
+			{ signal, maxRetries: 0 },
+		);
 
 		const content = response.choices[0]?.message?.content;
 

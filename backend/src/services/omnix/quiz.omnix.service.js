@@ -71,27 +71,30 @@ const generateQuizWithOmnix = async (quizConfig, signal) => {
 
 	try {
 		const model = 'agent_fcy1ETtw1h6tr1fqTdtrr';
-		const response = await client.chat.completions.create({
-			model, // GPT-6 Luna
+		const response = await client.chat.completions.create(
+			{
+				model, // GPT-6 Luna
 
-			messages: [
-				{
-					role: 'system',
-					content: `You are a quiz generator.
+				messages: [
+					{
+						role: 'system',
+						content: `You are a quiz generator.
                     Return a valid JSON object matching this schema:
                     ${JSON.stringify(quizSchema)}`,
-				},
-				{
-					role: 'user',
-					content: prompt,
-				},
-			],
+					},
+					{
+						role: 'user',
+						content: prompt,
+					},
+				],
 
-			// Request JSON output
-			response_format: {
-				type: 'json_object',
+				// Request JSON output
+				response_format: {
+					type: 'json_object',
+				},
 			},
-		}, { signal, maxRetries: 0 });
+			{ signal, maxRetries: 0 },
+		);
 
 		const content = response.choices[0]?.message?.content;
 
@@ -101,7 +104,13 @@ const generateQuizWithOmnix = async (quizConfig, signal) => {
 
 		const quiz = JSON.parse(content);
 
-		return { quiz, modelName: response.model && !response.model.startsWith('agent_') ? response.model : 'GPT-6 Luna (Omnix)' };
+		return {
+			quiz,
+			modelName:
+				response.model && !response.model.startsWith('agent_')
+					? response.model
+					: 'GPT-6 Luna (Omnix)',
+		};
 	} catch (error) {
 		console.error('Omnix Quiz Generation Error:', error.message);
 

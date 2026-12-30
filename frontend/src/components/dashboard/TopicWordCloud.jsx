@@ -1,51 +1,47 @@
-import React from "react";
+import React from 'react';
 
 function TopicWordCloud({ tags = [] }) {
-  if (!tags.length) {
-    return (
-      <div className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm">
-        <h2 className="text-lg font-black text-heading">
-          Topics Explored
-        </h2>
+	if (!tags.length) {
+		return (
+			<div className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm">
+				<h2 className="text-lg font-black text-heading">Topics Explored</h2>
 
-        <p className="mt-6 text-sm text-slate-500">
-          No quiz topics available yet.
-        </p>
-      </div>
-    );
-  }
+				<p className="mt-6 text-sm text-slate-500">
+					No quiz topics available yet.
+				</p>
+			</div>
+		);
+	}
 
-  const maxCount = Math.max(...tags.map((tag) => tag.count));
+	const maxCount = Math.max(...tags.map((tag) => tag.count));
 
-  const getFontSize = (count) => {
-    const minSize = 16;
-    const maxSize = 42;
+	const getFontSize = (count) => {
+		const minSize = 16;
+		const maxSize = 42;
 
-    return minSize + (count / maxCount) * (maxSize - minSize);
-  };
+		return minSize + (count / maxCount) * (maxSize - minSize);
+	};
 
-  const getTagColor = (index) => {
-    const hue = (index * 360) / tags.length;
+	const getTagColor = (index) => {
+		const hue = (index * 360) / tags.length;
 
-    return `hsl(${hue}, 80%, 65%)`;
-  };
+		return `hsl(${hue}, 80%, 65%)`;
+	};
 
-  return (
-    <div className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm">
-      {/* Header */}
-      <div>
-        <h2 className="text-lg font-black text-heading">
-          Topics Explored
-        </h2>
+	return (
+		<div className="rounded-3xl border border-slate-200 bg-panel p-6 shadow-sm">
+			{/* Header */}
+			<div>
+				<h2 className="text-lg font-black text-heading">Topics Explored</h2>
 
-        <p className="mt-1 text-sm text-slate-500">
-          Bigger words represent topics you have explored more often.
-        </p>
-      </div>
+				<p className="mt-1 text-sm text-slate-500">
+					Bigger words represent topics you have explored more often.
+				</p>
+			</div>
 
-      {/* Word Cloud */}
-      <div
-        className="
+			{/* Word Cloud */}
+			<div
+				className="
           mt-6
           flex
           min-h-70
@@ -59,28 +55,28 @@ function TopicWordCloud({ tags = [] }) {
           bg-slate-50
           p-6
         "
-      >
-        {tags.map((tag, index) => (
-          <span
-            key={tag.name}
-            style={{
-              fontSize: `${getFontSize(tag.count)}px`,
-              color: getTagColor(index),
-            }}
-            className="
+			>
+				{tags.map((tag, index) => (
+					<span
+						key={tag.name}
+						style={{
+							fontSize: `${getFontSize(tag.count)}px`,
+							color: getTagColor(index),
+						}}
+						className="
               cursor-default
               font-semibold
               transition-all
               duration-300
               hover:scale-110
             "
-          >
-            {tag.name}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
+					>
+						{tag.name}
+					</span>
+				))}
+			</div>
+		</div>
+	);
 }
 
 export default TopicWordCloud;

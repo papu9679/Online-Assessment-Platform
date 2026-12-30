@@ -1,5 +1,6 @@
 @import "tailwindcss";
-@theme {
+
+:root {
   --color-heading: #101828;
   --color-canvas: #f8f7f3;
   --color-panel: #fff;
@@ -43,12 +44,32 @@
 }
 
 @layer base {
-  body { background: var(--color-canvas); color: var(--color-heading); }
-  button:enabled { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-heading);
+  }
+
+  button:enabled {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+    }
   }
 }
 
-:root { --nav-height: calc(4rem + 1px); }
+:root {
+  --nav-height: calc(4rem + 1px);
+}

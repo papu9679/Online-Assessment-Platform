@@ -1,156 +1,134 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from 'react';
 
-import AuthContext from "../../context/AuthContext.js";
+import AuthContext from '../../context/AuthContext.js';
 
-import StatCard from "../../components/dashboard/StatCard.jsx";
-import PerformanceCard from "../../components/dashboard/PerformanceCard.jsx";
+import StatCard from '../../components/dashboard/StatCard.jsx';
+import PerformanceCard from '../../components/dashboard/PerformanceCard.jsx';
 
 function Overview() {
-  const { user } = useContext(AuthContext);
+	const { user } = useContext(AuthContext);
 
-  const [overview, setOverview] = useState(null);
+	const [overview, setOverview] = useState(null);
 
-  const [loading, setLoading] = useState(true);
+	const [loading, setLoading] = useState(true);
 
-  const [error, setError] = useState(null);
+	const [error, setError] = useState(null);
 
-  // Fetch Overview Data
-  async function fetchOverview() {
-    try {
-      setLoading(true);
+	// Fetch Overview Data
+	async function fetchOverview() {
+		try {
+			setLoading(true);
 
-      setError(null);
+			setError(null);
 
-      const api = `${import.meta.env.VITE_BACKEND_BASE_URL}/dashboard/overview`;
+			const api = `${import.meta.env.VITE_BACKEND_BASE_URL}/dashboard/overview`;
 
-      const options = {
-        method: "GET",
-        credentials: "include",
-      };
+			const options = {
+				method: 'GET',
+				credentials: 'include',
+			};
 
-      const response = await fetch(api, options);
+			const response = await fetch(api, options);
 
-      const data = await response.json();
+			const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to fetch overview");
-      }
+			if (!response.ok) {
+				throw new Error(data.message || 'Failed to fetch overview');
+			}
 
-      setOverview(data);
+			setOverview(data);
+		} catch (err) {
+			setError(err.message);
+		} finally {
+			setLoading(false);
+		}
+	}
 
-    } catch (err) {
+	useEffect(() => {
+		fetchOverview();
+	}, []);
 
-      setError(err.message);
+	// Loading
+	if (loading) {
+		return <div className="text-sm text-slate-400">Loading overview...</div>;
+	}
 
-    } finally {
+	// Error
+	if (error) {
+		return (
+			<div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-5 text-sm text-red-300">
+				{error}
+			</div>
+		);
+	}
 
-      setLoading(false);
+	const stats = overview?.stats;
 
-    }
-  }
+	const highestQuiz = overview?.performance?.highest;
 
-  useEffect(() => {
-    fetchOverview();
-  }, []);
+	const lowestQuiz = overview?.performance?.lowest;
 
-  // Loading
-  if (loading) {
-    return (
-      <div className="text-sm text-slate-400">
-        Loading overview...
-      </div>
-    );
-  }
+	return (
+		<div className="space-y-8">
+			{/* Header */}
+			<div>
+				<p className="text-sm font-black uppercase tracking-[0.18em] text-accent">
+					Your learning workspace
+				</p>
+				<h1 className="mt-2 text-3xl font-black tracking-tight text-heading sm:text-4xl">
+					Welcome back, {user?.name || 'User'} 👋
+				</h1>
 
-  // Error
-  if (error) {
-    return (
-      <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-5 text-sm text-red-300">
-        {error}
-      </div>
-    );
-  }
+				<p className="mt-2 text-sm text-slate-500 sm:text-base">
+					Here's an overview of your quiz activity.
+				</p>
+			</div>
 
-  const stats = overview?.stats;
+			{/* Stats */}
+			<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<StatCard
+					title="Quizzes Generated"
+					value={
+						stats?.limit === null
+							? `${stats.generated} · Unlimited`
+							: `${stats?.generated || 0} / ${stats?.limit ?? 10}`
+					}
+				/>
 
-  const highestQuiz = overview?.performance?.highest;
+				<StatCard title="Completed Quizzes" value={stats?.completed || 0} />
 
-  const lowestQuiz = overview?.performance?.lowest;
+				<StatCard
+					title="Average Score"
+					value={`${stats?.averageScore || 0}%`}
+				/>
+			</div>
 
-  return (
-    <div className="space-y-8">
+			{/* Performance */}
+			<div>
+				<h2 className="text-xl font-black text-heading">
+					Performance Highlights
+				</h2>
 
-      {/* Header */}
-      <div>
-        <p className="text-sm font-black uppercase tracking-[0.18em] text-accent">Your learning workspace</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-heading sm:text-4xl">
-          Welcome back, {user?.name || "User"} 👋
-        </h1>
+				<p className="mt-1 text-sm text-slate-500">
+					Your highest and lowest scoring completed quizzes.
+				</p>
 
-        <p className="mt-2 text-sm text-slate-500 sm:text-base">
-          Here's an overview of your quiz activity.
-        </p>
-      </div>
+				{highestQuiz && lowestQuiz ? (
+					<div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+						<PerformanceCard title="Highest Score" quiz={highestQuiz} />
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-
-        <StatCard
-          title="Quizzes Generated"
-          value={stats?.limit === null ? `${stats.generated} · Unlimited` : `${stats?.generated || 0} / ${stats?.limit ?? 10}`}
-        />
-
-        <StatCard
-          title="Completed Quizzes"
-          value={stats?.completed || 0}
-        />
-
-        <StatCard
-          title="Average Score"
-          value={`${stats?.averageScore || 0}%`}
-        />
-
-      </div>
-
-      {/* Performance */}
-      <div>
-
-        <h2 className="text-xl font-black text-heading">
-          Performance Highlights
-        </h2>
-
-        <p className="mt-1 text-sm text-slate-500">
-          Your highest and lowest scoring completed quizzes.
-        </p>
-
-        {highestQuiz && lowestQuiz ? (
-          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-
-            <PerformanceCard
-              title="Highest Score"
-              quiz={highestQuiz}
-            />
-
-            <PerformanceCard
-              title="Lowest Score"
-              quiz={lowestQuiz}
-            />
-
-          </div>
-        ) : (
-          <div className="mt-4 rounded-2xl border border-white/10 bg-white/3 p-8 text-center">
-
-            <p className="text-sm text-slate-400">
-              Complete a quiz to see your performance highlights.
-            </p>
-
-          </div>
-        )}
-
-      </div>
-
-    </div>
-  );
+						<PerformanceCard title="Lowest Score" quiz={lowestQuiz} />
+					</div>
+				) : (
+					<div className="mt-4 rounded-2xl border border-white/10 bg-white/3 p-8 text-center">
+						<p className="text-sm text-slate-400">
+							Complete a quiz to see your performance highlights.
+						</p>
+					</div>
+				)}
+			</div>
+		</div>
+	);
 }
 
 export default Overview;

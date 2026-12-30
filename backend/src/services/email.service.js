@@ -1,5 +1,8 @@
 function mailError(code, responseCode) {
-	return Object.assign(new Error('Email delivery request failed'), { code, responseCode });
+	return Object.assign(new Error('Email delivery request failed'), {
+		code,
+		responseCode,
+	});
 }
 
 export async function sendEmail(to, subject, html) {
@@ -8,7 +11,8 @@ export async function sendEmail(to, subject, html) {
 	const name = process.env.EMAIL_FROM_NAME?.trim() || 'Assessly';
 	if (!key) throw mailError('MISSING_BREVO_API_KEY');
 	if (!from) throw mailError('MISSING_EMAIL_FROM');
-	if (!/^[^\s,;<>@]+@[^\s,;<>@]+$/.test(from)) throw mailError('INVALID_EMAIL_FROM');
+	if (!/^[^\s,;<>@]+@[^\s,;<>@]+$/.test(from))
+		throw mailError('INVALID_EMAIL_FROM');
 	if (typeof to !== 'string' || !/^[^\s,;<>@]+@[^\s,;<>@]+$/.test(to)) {
 		throw mailError('INVALID_RECIPIENT');
 	}
@@ -34,12 +38,21 @@ export async function sendEmail(to, subject, html) {
 		result = await response.json();
 	} catch (error) {
 		if (error.name === 'TimeoutError') throw mailError('BREVO_TIMEOUT');
-		throw mailError(response ? 'BREVO_INVALID_RESPONSE' : 'BREVO_NETWORK', response?.status);
+		throw mailError(
+			response ? 'BREVO_INVALID_RESPONSE' : 'BREVO_NETWORK',
+			response?.status,
+		);
 	}
 
-	if (!response.ok || typeof result?.messageId !== 'string' || !result.messageId) {
+	if (
+		!response.ok ||
+		typeof result?.messageId !== 'string' ||
+		!result.messageId
+	) {
 		// Never log the request body, API key, recipient or password reset link.
-		const code = /^[a-z_]{2,60}$/.test(result?.code ?? '') ? result.code : 'BREVO_ERROR';
+		const code = /^[a-z_]{2,60}$/.test(result?.code ?? '')
+			? result.code
+			: 'BREVO_ERROR';
 		throw mailError(code, response.status);
 	}
 	return { id: result.messageId };
