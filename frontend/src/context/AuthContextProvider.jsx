@@ -35,6 +35,8 @@ function AuthContextProvider({ children }) {
 
     useEffect(() => {
         getProfile();
+        console.log("getProfile");
+        
     }, []);
 
     // LOGOUT
