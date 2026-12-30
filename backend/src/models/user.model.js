@@ -33,6 +33,8 @@ const userSchema = new mongoose.Schema(
 			default: null,
 		},
 
+		purchasedCredits: { type: Number, default: 0, min: 0 },
+
 		aiQuizGeneratedCount: {
 			type: Number,
 			default: 0,

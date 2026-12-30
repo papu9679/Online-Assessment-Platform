@@ -85,7 +85,9 @@ function ProfileDropdown({ user, logout }) {
 					<span>Profile</span>
 				</Link>
 
-				{/* Edit Profile */}
+				{user?.role === 'ADMIN' && <Link to="/admin" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-sm text-accent">Admin</Link>}
+        <Link to="/dashboard/credits" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-sm text-accent">Quiz credits</Link>
+        {/* Edit Profile */}
 				<Link
 					to="/edit-profile"
 					onClick={() => setIsOpen(false)}

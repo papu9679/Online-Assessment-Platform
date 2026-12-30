@@ -77,7 +77,7 @@ export const getOverview = async (req, res) => {
 		return res.status(200).json({
 			stats: {
 				generated: user.aiQuizGeneratedCount,
-				limit: quizLimitFor(user.role),
+				limit: quizLimitFor(user.role, user.purchasedCredits),
 				completed,
 				averageScore,
 			},
@@ -298,5 +298,54 @@ export const getAdminOverview = async (req, res) => {
 		return res.status(500).json({
 			message: 'Unable to load admin overview',
 		});
+	}
+};
+
+export const getAdminUsers = async (req, res) => {
+	res.set('Cache-Control', 'no-store');
+	const page = Number(req.query.page ?? 1);
+	const search = req.query.search ?? '';
+	if (!Number.isSafeInteger(page) || page < 1 || page > 1000000 ||
+		typeof search !== 'string' || search.length > 100) {
+		return res.status(400).json({ message: 'Invalid page or search term.' });
+	}
+
+	try {
+		const pattern = new RegExp(search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+		const filter = search.trim() ? { $or: [{ name: pattern }, { email: pattern }] } : {};
+		const limit = 15;
+		const [total, users] = await Promise.all([
+			User.countDocuments(filter),
+			User.find(filter).select('_id name email role createdAt')
+				.sort({ _id: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+		]);
+
+		const match = { $match: { user: { $in: users.map(user => user._id) } } };
+		const [quizzes, attempts] = await Promise.all([
+			Quiz.aggregate([match, { $group: { _id: '$user', created: { $sum: 1 } } }]),
+			Attempt.aggregate([match, { $group: {
+				_id: '$user',
+				attempted: { $sum: 1 },
+				completed: { $sum: { $cond: [{ $eq: ['$status', 'COMPLETED'] }, 1, 0] } },
+			} }]),
+		]);
+
+		const created = new Map(quizzes.map(row => [String(row._id), row.created]));
+		const activity = new Map(attempts.map(row => [String(row._id), row]));
+		return res.json({
+			total, page, pages: Math.max(1, Math.ceil(total / limit)),
+			users: users.map(({ _id, name, email, role, createdAt }) => {
+				const id = String(_id);
+				const stats = activity.get(id);
+				return {
+					id, name, email, role: role ?? 'USER', createdAt,
+					created: created.get(id) ?? 0,
+					attempted: stats?.attempted ?? 0,
+					completed: stats?.completed ?? 0,
+				};
+			}),
+		});
+	} catch {
+		return res.status(500).json({ message: 'Unable to load user activity.' });
 	}
 };

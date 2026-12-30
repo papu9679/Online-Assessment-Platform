@@ -15,6 +15,9 @@ function DashboardSidebar() {
 			icon: '◫',
 		},
 		{
+			name: 'Credits', path: '/dashboard/credits', icon: '₹',
+		},
+		{
 			name: 'Analytics',
 			path: '/dashboard/analytics',
 			icon: '⌁',

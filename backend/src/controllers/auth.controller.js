@@ -94,6 +94,7 @@ const login = async (req, res) => {
 				email: data.email,
 				profilePic: data.profilePic,
 				aiQuizGeneratedCount: data.aiQuizGeneratedCount,
+				purchasedCredits: data.purchasedCredits,
 				role: data.role,
 			},
 		});

@@ -1,5 +1,5 @@
+import { saveGeneratedQuiz } from '../services/wallet.js';
 import { notifyQuizReady } from '../services/quiz-ready.service.js';
-import User from '../models/user.model.js';
 import Quiz from '../models/quiz.model.js';
 import Attempt from '../models/attempt.model.js';
 
@@ -31,7 +31,7 @@ export const generateQuiz = async (req, res) => {
 		// console.log(generatedQuiz);
 
 		// 4. Save in Quiz model
-		const quiz = await Quiz.create({
+		const saved = await saveGeneratedQuiz({
 			user: userId,
 			title: generatedQuiz.title,
 			topic,
@@ -41,12 +41,8 @@ export const generateQuiz = async (req, res) => {
 			questions: generatedQuiz.questions,
 		});
 
-		// Update usage before notifying the quiz owner.
-		const user = await User.findByIdAndUpdate(
-			userId,
-			{ $inc: { aiQuizGeneratedCount: 1 } },
-			{ returnDocument : 'after' },
-		);
+		if (!saved) return res.status(409).json({ message: 'Quiz limit reached. Check your credits.' });
+		const { user, quiz } = saved;
 
 		// A mail outage must not turn a saved quiz into a failed request.
 		void notifyQuizReady(user, quiz, modelName).catch((error) => {

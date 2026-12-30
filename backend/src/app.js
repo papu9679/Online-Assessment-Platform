@@ -1,3 +1,4 @@
+import paymentRoutes from './routes/payment.routes.js';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -40,6 +41,8 @@ app.use('/api/quizzes', quizzesRoutes);
 
 // Quiz Attempts
 app.use('/api/quizzes/:quizId/attempt', attemptRoutes);
+
+app.use('/api/payments', paymentRoutes);
 
 // Dashboard
 app.use('/api/dashboard', dashboardRoutes);

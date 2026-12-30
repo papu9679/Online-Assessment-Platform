@@ -12,7 +12,7 @@ export const validateQuizRequest = async (req, res, next) => {
 		});
 	}
 
-	const limit = quizLimitFor(user.role);
+	const limit = quizLimitFor(user.role, user.purchasedCredits);
 	res.locals.unlimitedQuizzes = limit === null;
 	if (limit !== null && user.aiQuizGeneratedCount >= limit) {
 		return res.status(400).json({

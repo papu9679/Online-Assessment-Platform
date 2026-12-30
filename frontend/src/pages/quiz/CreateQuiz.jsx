@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+import { Link } from 'react-router';
 import QuizForm from '../../components/quiz/QuizForm.jsx';
 import QuizGenerating from '../../components/quiz/QuizGenerating.jsx';
 import QuizReady from '../../components/quiz/QuizReady.jsx';
@@ -136,7 +137,7 @@ function CreateQuiz() {
 
 				{error && (
 					<div className="mb-5 rounded-xl border border-red-500/20  bg-red-500/10 px-4 py-3 text-center text-sm text-red-300">
-						{error}
+						{error} {error.includes('limit') && <Link className="underline" to="/dashboard/credits">Buy credits</Link>}
 					</div>
 				)}
 

@@ -24,6 +24,7 @@ import MyQuizzes from './pages/dashboard/MyQuizzes.jsx';
 import Analytics from './pages/dashboard/Analytics.jsx';
 import QuizView from "./pages/quiz/QuizView.jsx";
 import Unauthorized from "./pages/public/Unauthorized.jsx";
+import Credits from './pages/payments/Credits.jsx';
 import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
 
 // Layout
@@ -53,6 +54,7 @@ function App() {
                     <Route path="/dashboard" element={<DashboardLayout></DashboardLayout>}>
                         <Route index element={<Overview></Overview>} />
                         <Route path="quizzes" element={<MyQuizzes></MyQuizzes>}/>
+                        <Route path="credits" element={<Credits />} />
                         <Route path="analytics" element={<Analytics></Analytics>}/>
                     </Route>
                     <Route path="/quiz/:quizId/view" element={<QuizView></QuizView>}/>

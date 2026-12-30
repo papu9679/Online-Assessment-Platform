@@ -1,6 +1,9 @@
+import PaymentHistory from '../payments/PaymentHistory.jsx';
+import UserActivity from './UserActivity.jsx';
 import React, { useEffect, useState } from 'react';
 
 function AdminDashboard() {
+	const [tab, setTab] = useState('Users');
 	const [data, setData] = useState(null);
 	const [error, setError] = useState('');
 
@@ -29,7 +32,7 @@ function AdminDashboard() {
 		[
 			'Users',
 			data?.stats.users || 0,
-			'People with a Assessly account',
+			'Registered accounts',
 			'bg-indigo-50 text-accent',
 		],
 		[
@@ -64,7 +67,7 @@ function AdminDashboard() {
 							Admin overview
 						</h1>
 						<p className="mt-3 text-sm text-slate-500">
-							A calm, high-level view of activity across the platform.
+							Track quiz creation and participation across Assessly.
 						</p>
 					</div>
 					<span className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-black uppercase tracking-wider text-orange-ink">
@@ -97,17 +100,16 @@ function AdminDashboard() {
 					))}
 				</div>
 
-				<div className="mt-8 rounded-3xl border border-slate-200 bg-slate-900 p-7 text-white shadow-xl shadow-slate-900/10">
-					<p className="text-sm font-bold text-orange-300">Admin workspace</p>
-					<h2 className="mt-2 text-2xl font-black">
-						Keep the learning loop healthy.
-					</h2>
-					<p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">
-						This first admin surface is intentionally read-only. It gives
-						administrators visibility without exposing destructive controls
-						accidentally.
-					</p>
-				</div>
+				<div className="mt-8 flex gap-2">
+          {['Users', 'Payments'].map(item => (
+            <button key={item} aria-pressed={tab === item} onClick={() => setTab(item)}
+              className={'rounded-full px-5 py-2 text-sm font-bold ' + (tab === item ? 'bg-indigo-600 text-white' : 'bg-panel text-heading')}>
+              {item}
+            </button>
+          ))}
+        </div>
+        {tab === 'Users' ? <UserActivity /> : <PaymentHistory admin />}
+
 			</div>
 		</main>
 	);

@@ -6,6 +6,7 @@ import {
 	getOverview,
 	getAnalytics,
 	getAdminOverview,
+	getAdminUsers,
 } from '../controllers/dashboard.controller.js';
 import { requireRole } from '../middlewares/role.middleware.js';
 
@@ -22,5 +23,7 @@ router.get('/overview', getOverview);
 router.get('/analytics', getAnalytics);
 
 router.get('/admin-overview', requireRole('ADMIN'), getAdminOverview);
+
+router.get('/admin-users', requireRole('ADMIN'), getAdminUsers);
 
 export default router;

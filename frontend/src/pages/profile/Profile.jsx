@@ -6,7 +6,7 @@ function Profile() {
 	const { user } = useContext(AuthContext);
 	const quizCount = user?.aiQuizGeneratedCount || 0;
 	const unlimited = user?.role === 'ADMIN';
-	const maxQuizzes = 10;
+	const maxQuizzes = 10 + (user?.purchasedCredits ?? 0);
 	const percentage = Math.min(Math.round((quizCount / maxQuizzes) * 100), 100);
 	const profileImage = user?.profilePic;
 

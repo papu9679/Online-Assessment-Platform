@@ -85,7 +85,7 @@ function AttemptPage({ quizId }) {
 
 	if (!session)
 		return (
-			<main className="grid min-h-[calc(100dvh_-_var(--nav-height))] place-items-center bg-canvas p-5 text-center">
+			<main className="grid min-h-[calc(100dvh-var(--nav-height))] place-items-center bg-canvas p-5 text-center">
 				{error ? (
 					<div role="alert">
 						<p className="text-red-ink">{error}</p>
@@ -180,7 +180,7 @@ function TimedQuestion({ quiz, attempt, deadline, path, result, onAdvance }) {
 	}, [deadline, duration]);
 
 	return (
-		<main className="mx-auto flex h-[calc(100dvh_-_var(--nav-height))] max-w-4xl flex-col px-4 text-heading sm:px-8">
+		<main className="mx-auto flex h-[calc(100dvh-var(--nav-height))] max-w-4xl flex-col px-4 text-heading sm:px-8">
 			<header className="shrink-0 py-3 sm:py-4">
 				<div className="mb-3 flex items-center justify-between gap-3">
 					<QuizHeader title={quiz.title} difficulty={quiz.difficulty} />
